@@ -12,9 +12,10 @@ project:
     assuming SchanuelConjecture for odd n >= 5, for every integer n >= 3 the transition matrix
     U_n(tau) = exp(i * tau * A_n) admits instantaneous uniform mixing if and only if n in {3, 4}.
     Library and verification accounting: 8 core native module files under CycleUniformMixing/
-    (7,720 core lines; 7,942 total Lean lines across 12 files including umbrella
-    CycleUniformMixing.lean, Challenge.lean, Solution.lean, and Audit.lean, frozen at commit
-    8f14b94); 9/9 exported headline theorems audited via #print axioms in Audit.lean depending
+    (7,720 core lines; 7,944 total Lean lines across 12 files including umbrella
+    CycleUniformMixing.lean, Challenge.lean, Solution.lean, and Audit.lean; core library,
+    Challenge.lean, and Solution.lean frozen at commit 8f14b94); 9/9 exported headline theorems
+    audited via #print axioms in Audit.lean depending
     solely on standard foundational axioms [propext, Classical.choice, Quot.sound] (zero sorry
     outside Challenge.lean, zero admit, zero native_decide, zero custom axioms); and 9/9 headline
     theorems verified by dual-kernel Palomar Comparator (nanoda + Lean default kernel under
@@ -221,7 +222,7 @@ sources:
 status:
   scope: >-
     Formalizes 9 exported headline theorems across 8 core Lean 4.36 native module files under
-    CycleUniformMixing/ (7,720 core lines; 7,942 total Lean lines across 12 files including
+    CycleUniformMixing/ (7,720 core lines; 7,944 total Lean lines across 12 files including
     CycleUniformMixing.lean, Challenge.lean, Solution.lean, and Audit.lean). All 9/9 exported
     theorems are audited via #print axioms in Audit.lean using standard foundational axioms
     [propext, Classical.choice, Quot.sound] only (zero sorry outside Challenge.lean, zero admit,

@@ -1,4 +1,6 @@
-import Solution
+module
+
+public import Solution
 
 -- Axiom audit for all exported headline theorems (must report ONLY standard axioms
 -- [propext, Classical.choice, Quot.sound] — zero sorryAx, zero Lean.ofReduceBool, zero custom axioms).

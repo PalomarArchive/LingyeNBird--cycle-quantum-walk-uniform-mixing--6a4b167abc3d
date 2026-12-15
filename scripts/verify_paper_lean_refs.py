@@ -228,7 +228,11 @@ def main() -> int:
     if not ch_defs_block or ch_defs_block != sol_defs_block:
         errors.append("Challenge.lean and Solution.lean public definition blocks are not verbatim identical")
 
-    # 4. Pure-kernel hygiene across all 12 Lean files
+    # 4. Pure-kernel hygiene and native `module` header check across all 12 Lean files
+    for p in ALL_LEAN_FILES:
+        first_line = p.read_text(encoding="utf-8").splitlines()[0].strip() if p.read_text(encoding="utf-8").splitlines() else ""
+        if first_line != "module":
+            errors.append(f"{p.relative_to(REPO)} must begin with the `module` header keyword (found {first_line!r})")
     forbid_proof = [
         (r"\bsorry\b", "sorry"),
         (r"\badmit\b", "admit"),

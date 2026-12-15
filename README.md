@@ -12,7 +12,7 @@
 **Companion Manuscript:** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex))  
 **Target Problem:** [Open Quantum Problem `[A36]`](https://openquantumproblems.com/p/A36) — Ahmadi–Belk–Tamon–Wendler (2003) Conjecture
 
-This repository provides a self-contained, Mathlib4-only **Lean 4.36.0** native `module` formalization (`CycleUniformMixing`, **8 core modules**, **7,720 core lines**, **7,942 total Lean lines** across 12 files, frozen at commit `8f14b94`), dual-kernel **Palomar Comparator** verification (**9 / 9** exported headline theorems in [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) with `nanoda` enabled via [`comparator.json`](comparator.json)), pure-kernel axiom auditing in [`Audit.lean`](Audit.lean) using only `[propext, Classical.choice, Quot.sound]` (zero `sorry` outside `Challenge.lean`, zero `admit`, zero `native_decide`, zero custom `axiom`), the complete academic manuscript [`paper/main.pdf`](paper/main.pdf), and a zero-Lean-dependency static cross-reference verifier [`scripts/verify_paper_lean_refs.py`](scripts/verify_paper_lean_refs.py).
+This repository provides a self-contained, Mathlib4-only **Lean 4.36.0** native `module` formalization (`CycleUniformMixing`, **8 core modules**, **7,720 core lines**, **7,944 total Lean lines** across 12 files; core library, `Challenge.lean`, and `Solution.lean` frozen at commit `8f14b94`), dual-kernel **Palomar Comparator** verification (**9 / 9** exported headline theorems in [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) with `nanoda` enabled via [`comparator.json`](comparator.json)), pure-kernel axiom auditing in [`Audit.lean`](Audit.lean) using only `[propext, Classical.choice, Quot.sound]` (zero `sorry` outside `Challenge.lean`, zero `admit`, zero `native_decide`, zero custom `axiom`), the complete academic manuscript [`paper/main.pdf`](paper/main.pdf), and a zero-Lean-dependency static cross-reference verifier [`scripts/verify_paper_lean_refs.py`](scripts/verify_paper_lean_refs.py).
 
 > **Strict Unconditional vs. Conditional Boundary & Scope Notes:**
 > 1. **6 / 9 Exported Theorems Are 100% Unconditional** (zero transcendence conjectures, zero external assumptions): existence of instantaneous uniform mixing for $C_3$ and $C_4$ (witnessed in [`SmallCases.lean`](CycleUniformMixing/SmallCases.lean) at $\tau = 2\pi/9 > 0$ and $\tau = \pi/4 > 0$), a self-contained derivative-free formalization of the **Gelfond–Schneider theorem**, complete unconditional exclusion of **all even cycles $C_{2m}$ ($m \ge 3$)**, a self-contained formalization of **Mann's (1965) Theorem 1**, and unconditional absence of nontrivial $\mathbb{Q}$-parallel cosine differences $\theta_a - \theta_b = q(\theta_c - \theta_d)$ ($a < b$, $2b < n$, $c < d$, $2d < n$, $q \in \mathbb{Q}^\times$) for **all odd $n \ge 5$** (including all non-squarefree odd $n$, via $\mu_{105}$-cosets and a pure-kernel $\mathbb{F}_{211}^3$ depth-6 binary bucket-trie certificate).
@@ -46,7 +46,7 @@ This repository provides a self-contained, Mathlib4-only **Lean 4.36.0** native 
 
 ---
 
-## Module and Line-Count Inventory (Frozen at Commit `8f14b94`)
+## Module and Line-Count Inventory (Core Library, `Challenge.lean`, and `Solution.lean` Frozen at Commit `8f14b94`)
 
 | File | Lines | Exported (`Challenge.lean`) | Mathematical Role |
 | :--- | ---: | :---: | :--- |
@@ -62,8 +62,8 @@ This repository provides a self-contained, Mathlib4-only **Lean 4.36.0** native 
 | [`CycleUniformMixing.lean`](CycleUniformMixing.lean) | 10 | — | Root umbrella public import |
 | [`Challenge.lean`](Challenge.lean) | 97 | (9) | Pure Mathlib4 Palomar statement surface (zero internal imports) |
 | [`Solution.lean`](Solution.lean) | 93 | (9) | Verbatim mirror of `Challenge.lean` discharging all 9 theorems via private import |
-| [`Audit.lean`](Audit.lean) | 22 | (9) | `#print axioms` audit on all 9 exported theorems + `rfl` unfolded-type check for `SchanuelConjecture` |
-| **Total (12 Lean files)** | **7,942** | **9** | Zero `sorry` outside `Challenge.lean`, zero `native_decide`, zero custom axioms |
+| [`Audit.lean`](Audit.lean) | 24 | (9) | `#print axioms` audit on all 9 exported theorems + `rfl` unfolded-type check for `SchanuelConjecture` |
+| **Total (12 Lean files)** | **7,944** | **9** | Zero `sorry` outside `Challenge.lean`, zero `native_decide`, zero custom axioms |
 
 Additional repository files:
 - [`paper/main.tex`](paper/main.tex) / [`paper/main.pdf`](paper/main.pdf): complete 15-page academic manuscript.

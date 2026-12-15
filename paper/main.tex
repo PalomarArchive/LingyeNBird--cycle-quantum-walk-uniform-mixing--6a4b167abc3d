@@ -809,13 +809,13 @@ For~(ii), the backward direction is Proposition~\ref{prop:small}, while the forw
 \section{Formalization Architecture, Dual-Kernel Verification, and Interface Alignment}
 \label{sec:formalization}
 
-The complete Lean~4.36 formalization (\texttt{leanprover/lean4:v4.36.0} with Mathlib4 \texttt{v4.36.0}, commit \texttt{\seqsplit{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}}) uses Lean~4's native \texttt{module} system and is frozen at root commit \texttt{8f14b94}.
-It comprises 12~Lean files totaling \textbf{7{,}942~lines} (8~core library modules under \leanmod{CycleUniformMixing/} totaling 7{,}720~lines, plus the umbrella file \leanmod{CycleUniformMixing.lean}, \leanmod{Challenge.lean}, \leanmod{Solution.lean}, and \leanmod{Audit.lean}).
+The complete Lean~4.36 formalization (\texttt{leanprover/lean4:v4.36.0} with Mathlib4 \texttt{v4.36.0}, commit \texttt{\seqsplit{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}}) uses Lean~4's native \texttt{module} system; the core library, \leanmod{Challenge.lean}, and \leanmod{Solution.lean} are frozen at root commit \texttt{8f14b94}.
+It comprises 12~Lean files totaling \textbf{7{,}944~lines} (8~core library modules under \leanmod{CycleUniformMixing/} totaling 7{,}720~lines, plus the umbrella file \leanmod{CycleUniformMixing.lean}, \leanmod{Challenge.lean}, \leanmod{Solution.lean}, and \leanmod{Audit.lean}).
 Table~\ref{tab:modules} records the exact module inventory, and Table~\ref{tab:theorems} maps all nine exported headline theorems in \leanmod{Challenge.lean}/\leanmod{Solution.lean} to the corresponding results in this paper.
 
 \begin{table}[t]
 \centering
-\caption{Module and line-count inventory of the frozen Lean~4.36 formalization (commit \texttt{8f14b94}).}
+\caption{Module and line-count inventory of the Lean~4.36 native \texttt{module} formalization (core library, \leanmod{Challenge.lean}, and \leanmod{Solution.lean} frozen at commit \texttt{8f14b94}).}
 \label{tab:modules}
 \small
 \begin{tabularx}{\textwidth}{@{}l r c >{\raggedright\arraybackslash}X@{}}
@@ -835,9 +835,9 @@ Table~\ref{tab:modules} records the exact module inventory, and Table~\ref{tab:t
 \leanmod{CycleUniformMixing.lean} & 10 & --- & Umbrella public re-export module \\
 \leanmod{Challenge.lean} & 97 & (9) & Pure Mathlib4 Palomar statement interface (zero internal imports) \\
 \leanmod{Solution.lean} & 93 & (9) & Verbatim mirror of \leanmod{Challenge.lean} discharging all 9 theorems via private import \\
-\leanmod{Audit.lean} & 22 & (9) & \texttt{\#print axioms} audit on all 9 theorems + \texttt{rfl} unfolded-type check for \leanid{SchanuelConjecture} \\
+\leanmod{Audit.lean} & 24 & (9) & \texttt{\#print axioms} audit on all 9 theorems + \texttt{rfl} unfolded-type check for \leanid{SchanuelConjecture} \\
 \midrule
-\textbf{Total (12 Lean files)} & \textbf{7{,}942} & \textbf{9} & Zero \texttt{sorry} outside \leanmod{Challenge.lean}, zero \texttt{native\_decide}, zero custom axioms \\
+\textbf{Total (12 Lean files)} & \textbf{7{,}944} & \textbf{9} & Zero \texttt{sorry} outside \leanmod{Challenge.lean}, zero \texttt{native\_decide}, zero custom axioms \\
 \bottomrule
 \end{tabularx}
 \end{table}
