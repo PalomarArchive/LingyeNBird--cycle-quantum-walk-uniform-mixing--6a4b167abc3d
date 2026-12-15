@@ -97,20 +97,20 @@ Lean~4.36 formalization and verification artifacts:
 \vspace{-1.4em}
 
 \begin{abstract}
-We resolve the Ahmadi--Belk--Tamon--Wendler (2003) conjecture on instantaneous uniform mixing of continuous-time quantum walks on cycle graphs $C_n$ (Open Quantum Problem~\texttt{[A36]}): for every integer $n \ge 3$, the transition matrix $U_n(\tau) = \exp(i\tau A_n)$ satisfies $\abs{U_n(\tau)_{u,v}}^2 = 1/n$ for all vertices $u, v$ at some time $\tau \in \R$ if and only if $n \in \{3, 4\}$.
+We resolve the Ahmadi--Belk--Tamon--Wendler (2003) conjecture on instantaneous uniform mixing of continuous-time quantum walks on cycle graphs $C_n$ (Open Quantum Problem~\texttt{[A36]})---unconditionally for $C_3$, $C_4$, and all even cycles $C_{2m}$ ($m \ge 3$), and conditionally on Schanuel's conjecture for all odd cycles $C_n$ ($n \ge 5$ odd): assuming Schanuel's conjecture for odd $n \ge 5$, for every integer $n \ge 3$ the transition matrix $U_n(\tau) = \exp(i\tau A_n)$ satisfies $\abs{U_n(\tau)_{u,v}}^2 = 1/n$ for all vertices $u, v$ at some time $\tau \in \R$ if and only if $n \in \{3, 4\}$.
 Our work separates unconditional results from conditional results with complete epistemic transparency and provides a self-contained, Mathlib4-only Lean~4.36 formalization (12~Lean files, 7{,}942 lines; 9/9 exported headline theorems verified by dual-kernel Palomar Comparator with \texttt{nanoda} enabled and audited to depend solely on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}).
 
 \emph{Unconditional results (6/9 exported theorems, zero transcendence conjectures):}
-(i)~explicit uniform mixing witnesses for $C_3$ ($\tau = 2\pi/9$) and $C_4$ ($\tau = \pi/4$);
+(i)~existence of instantaneous uniform mixing for $C_3$ and $C_4$ (witnessed in the proofs at $\tau = 2\pi/9 > 0$ and $\tau = \pi/4 > 0$, respectively);
 (ii)~a self-contained, derivative-free proof of the Gelfond--Schneider theorem in the Waldschmidt--Schneider exponential form;
 (iii)~complete unconditional exclusion of all even cycles $C_{2m}$ ($m \ge 3$) via bipartite conjugation symmetry, three-row Hadamard $4$-divisibility, discrete Fourier eigenvalue algebraicity, and Gelfond--Schneider;
 (iv)~a self-contained proof of Mann's (1965) Theorem~1 on minimal vanishing $\Q$-linear relations among roots of unity; and
-(v)~complete unconditional exclusion of nontrivial $\Q$-parallel eigenvalue differences $\theta_a - \theta_b = q(\theta_c - \theta_d)$ for all odd $n \ge 5$ (including all non-squarefree odd $n$), established via a $\mu_{105}$-coset partition and a pure-kernel $\F_{211}^3$ depth-$6$ binary bucket-trie certificate ($64$ buckets, $1{,}378$ pairs, zero \texttt{native\_decide}).
+(v)~complete unconditional exclusion of nontrivial $\Q$-parallel eigenvalue differences $\theta_a - \theta_b = q(\theta_c - \theta_d)$ ($a < b$, $2b < n$, $c < d$, $2d < n$, $q \in \Q \setminus \{0\}$) for all odd $n \ge 5$ (including all non-squarefree odd $n$), established via a $\mu_{105}$-coset partition and a pure-kernel $\F_{211}^3$ depth-$6$ binary bucket-trie certificate ($64$ buckets, $1{,}378$ pairs, zero \texttt{native\_decide}).
 
 \emph{Conditional results under Schanuel's conjecture (3/9 exported theorems, explicit \texttt{Prop} hypothesis, zero custom axioms):}
 assuming Schanuel's conjecture, we exclude all odd cycles $C_n$ ($n \ge 5$ odd) by combining an explicit $\Z$-basis $\mu_a = \theta_1^a$ of $\Z[\theta_1]$ of rank $r = \varphi(n)/2 \ge 2$, codimension-$1$ algebraic independence of spectral exponentials, a principal UFD kernel factor dividing every cleared-denominator cyclic autocorrelation polynomial, an elementary lexicographic Ostrowski weight avoiding convex-hull machinery, the zero-parallel-cosine-difference theorem, and a finite group-theoretic extremum contradiction in $\Z/n\Z$.
 Together with the unconditional even-cycle exclusion and positive witnesses, this yields the complete characterization for all $n \ge 3$ conditional solely on Schanuel's conjecture.
-The formalized predicate \leanid{CycleUniformMixing.Challenge.SchanuelConjecture} is verified by definitional equality (\texttt{rfl}) to match \extcode{OAI.NumberTheory.Transcendence.schanuel} verbatim; this repository depends on no external code beyond Mathlib4, makes no claim to prove Schanuel's conjecture unconditionally, and does not address Mullin's companion question on general or integral graphs.
+In \leanmod{Audit.lean}, the unfolded Lean type of \leanid{CycleUniformMixing.Challenge.SchanuelConjecture} is checked by \texttt{rfl} and matches \extcode{OAI.NumberTheory.Transcendence.schanuel} verbatim without importing any external code; this repository depends solely on Mathlib4, makes no claim to prove Schanuel's conjecture unconditionally (noting that the claimed proof in \texttt{openai/math} has not yet undergone traditional mathematical peer review), and does not address Mullin's companion question on whether the transition matrix $U(\tau)$ of a general or integral uniform-mixing graph must have eigenvalues that are roots of unity.
 \end{abstract}
 
 \noindent\textbf{Keywords:} continuous-time quantum walk, instantaneous uniform mixing, cycle graphs, Gelfond--Schneider theorem, Mann's theorem, Schanuel's conjecture, Ostrowski lemma, Lean~4 formal verification.
@@ -120,12 +120,12 @@ The formalized predicate \leanid{CycleUniformMixing.Challenge.SchanuelConjecture
 
 Continuous-time quantum walks on finite graphs provide a canonical unitary analogue of continuous-time Markov chains, yet their mixing behavior diverges sharply from classical diffusion.
 Given a simple undirected graph $G = (V, E)$ with adjacency matrix $A$, the quantum walk evolves as $U(\tau) = \exp(i\tau A)$ (or equivalently $\exp(-i\tau A)$), and $G$ is said to admit \emph{instantaneous uniform mixing} if there exists a time $\tau \in \R$ at which $\abs{U(\tau)_{u,v}}^2 = 1/\abs{V}$ for all $u, v \in V$.
-While hypercubes $Q_d$ achieve instantaneous uniform mixing at $\tau = \pi/4$, most symmetric graph families resist uniform mixing entirely~\cite{Ahmadi2003,Adamczak2003,Carlson2007}.
+While hypercubes $Q_d$ achieve instantaneous uniform mixing at $\tau = \pi/4$ and edge-weighted multipartite or star graphs exhibit universal and uniform mixing phenomena~\cite{Carlson2007}, most unweighted symmetric and circulant graph families resist uniform mixing entirely~\cite{Ahmadi2003,Adamczak2003,Adamczak2007}.
 
 In their foundational study, Ahmadi, Belk, Tamon, and Wendler~\cite{Ahmadi2003} showed that the cycle graphs $C_3$ and $C_4$ admit instantaneous uniform mixing (at $\tau = 2\pi/9$ and $\tau = \pi/4$, respectively), analyzed larger cycles including $C_6$, and conjectured that \emph{no cycle graph $C_n$ with $n \ge 5$ admits instantaneous uniform mixing}.
 This conjecture---catalogued as Open Quantum Problem~\texttt{[A36]}~\cite{BrunetonA36} and highlighted in the survey of Coutinho and Guo~\cite{CoutinhoGuo2024}---has attracted sustained interest from algebraic graph theory and transcendental number theory.
-For even cycles $C_{2m}$ ($m \ge 3$), Godsil, Mullin, and Roy~\cite{GodsilMullinRoy2017} showed that bipartite symmetry forces all matrix entries of a uniform mixing matrix to be real or purely imaginary multiples of $1/\sqrt{2m}$, forcing $4 \mid 2m$ and algebraicity of the spectral exponentials $e^{i\tau \theta_k}$, whence the Gelfond--Schneider theorem rules out all even cycles $C_{2m}$ ($m \ge 3$) unconditionally.
-For odd cycles, however, no bipartite entry-algebraicity constraint holds, and the problem remained open in general: as recorded in Open Quantum Problem~\texttt{[A36]}~\cite{BrunetonA36}, recent preprints by Cao and Zhu~\cite{CaoZhu2026} and by Gray, Patel, and Young~\cite{GrayPatelYoung2026} ruled out small odd cycles up through $C_9$ and $C_{15}$, leaving $C_{21}$ as the smallest unresolved case.
+Following partial even-cycle exclusions by Adamczak et al.~\cite{Adamczak2007}, Godsil, Mullin, and Roy~\cite{GodsilMullinRoy2017} ruled out \emph{all} even cycles $C_{2m}$ ($m \ge 3$) unconditionally (showing that bipartite symmetry forces all matrix entries of a uniform mixing matrix to be real or purely imaginary multiples of $1/\sqrt{2m}$, yielding $4 \mid 2m$ and algebraicity of the spectral exponentials $e^{i\tau \theta_k}$, whence the Gelfond--Schneider theorem gives a contradiction), and also excluded \emph{all} odd prime cycles $C_p$ ($p \ge 5$ prime) unconditionally using Haagerup's classification of cyclic $p$-roots.
+For odd \emph{composite} cycles, however, neither bipartite entry algebraicity nor prime cyclic-root finiteness applies, and the conjecture remained open in general: as recorded in Open Quantum Problem~\texttt{[A36]}~\cite{BrunetonA36}, recent preprints by Gray, Patel, and Young~\cite{GrayPatelYoung2026} (excluding $C_9$ via Gr\"obner bases) and by Cao and Zhu~\cite{CaoZhu2026} (independently excluding $C_9$ and additionally $C_{15}$ via Dickson polynomials and Gr\"obner bases) left $C_{21}$ as the smallest unresolved case.
 
 In this paper, we present both a complete mathematical proof and a self-contained, dual-kernel verified Lean~4.36 formalization resolving the Ahmadi--Belk--Tamon--Wendler conjecture across all $n \ge 3$: unconditionally for all even cycles and small cases, and conditionally on Schanuel's conjecture for all odd cycles $n \ge 5$ (including all non-squarefree odd $n$, such as $n = 9, 15, 21, 25, 27, 45, \dots$).
 
@@ -214,11 +214,11 @@ Assuming \leanid{CycleUniformMixing.Challenge.SchanuelConjecture} as an explicit
 \label{rem:epistemic}
 Two epistemic boundaries govern this work:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \emph{Relation to \texttt{openai/math}:} The predicate \leanid{CycleUniformMixing.Challenge.SchanuelConjecture} is verified by definitional equality (\texttt{rfl}) in \leanmod{Audit.lean} to be literally identical to \extcode{OAI.NumberTheory.Transcendence.schanuel} in \texttt{openai/math} (\extcode{lean/ComparatorChallenges/Schanuel.lean}, commit \texttt{\seqsplit{d8a83e95f2784780115951f4e26343f0de305676}}, SHA-256 \texttt{\seqsplit{8c13d781e51f1052637a8c7a3eacef8adbdd811e61fa0444917916dd98484be3}}, where \texttt{cexp} is scoped notation for \texttt{Complex.exp})~\cite{OpenAIMath2026}.
-  However, the present repository is a completely self-contained Mathlib4-only package that neither imports any code from \texttt{openai/math} nor postulates Schanuel's conjecture as an axiom.
+  \item \emph{Relation to \texttt{openai/math}:} In \leanmod{Audit.lean}, an explicit \texttt{rfl} check verifies the unfolded type of the predicate \leanid{CycleUniformMixing.Challenge.SchanuelConjecture}, matching verbatim \extcode{OAI.NumberTheory.Transcendence.schanuel} from the \texttt{openai/math} file \extcode{lean/ComparatorChallenges/Schanuel.lean} (commit \texttt{\seqsplit{d8a83e95f2784780115951f4e26343f0de305676}}, SHA-256 \texttt{\seqsplit{8c13d781e51f1052637a8c7a3eacef8adbdd811e61fa0444917916dd98484be3}}, where \texttt{cexp} denotes \extcode{Complex.exp} and \texttt{adjoin} denotes \extcode{IntermediateField.adjoin})~\cite{OpenAIMath2026}.
+  However, the present repository is a completely self-contained Mathlib4-only package that neither imports any code from \texttt{openai/math} (in \leanmod{Audit.lean} or elsewhere) nor postulates Schanuel's conjecture as an axiom.
   Combining Theorem~\ref{thm:cond-summary} with the claimed Lean proof of Schanuel's conjecture in~\cite{OpenAIMath2026} (which has not yet undergone traditional mathematical peer review) would instantiate an unconditional corollary, whereas the present repository itself makes no independent claim to prove Schanuel's conjecture unconditionally.
-  \item \emph{Exclusion of Mullin's companion question:} Open Quantum Problem~\texttt{[A36]}~\cite{BrunetonA36} also mentions Mullin's question (Coutinho--Guo~\cite{CoutinhoGuo2024}, Open Problem~3.1) asking whether every graph admitting uniform mixing has eigenvalues that are roots of unity, or characterizing integral graphs with uniform mixing.
-  The present work resolves \emph{solely} the Ahmadi--Belk--Tamon--Wendler conjecture on cycle graphs $C_n$; it does not address general or integral graphs (Section~\ref{sec:mullin}).
+  \item \emph{Exclusion of Mullin's companion question:} Open Quantum Problem~\texttt{[A36]}~\cite{BrunetonA36} also mentions Mullin's question (Coutinho--Guo~\cite{CoutinhoGuo2024}, Open Problem~3.1), which asks whether, whenever a graph $G$ admits instantaneous uniform mixing at time $\tau$, the eigenvalues of the transition matrix $U(\tau) = \exp(i\tau A)$ must be roots of unity (or to find a counterexample).
+  The present work resolves \emph{solely} the Ahmadi--Belk--Tamon--Wendler conjecture on cycle graphs $C_n$; it does not address Mullin's question on general or integral graphs (Section~\ref{sec:mullin}).
 \end{enumerate}
 \end{remark}
 
@@ -330,8 +330,8 @@ Finally, if $\tau = 0$ and $n \ge 2$, then $U_n(0) = I_n$ has $\norm{U_n(0)_{0,0
 \label{prop:small}
 \leavevmode
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
-  \item \leanid{CycleUniformMixing.Challenge.hasUniformMixing_three}: $C_3$ admits instantaneous uniform mixing at $\tau = 2\pi/9 > 0$.
-  \item \leanid{CycleUniformMixing.Challenge.hasUniformMixing_four}: $C_4$ admits instantaneous uniform mixing at $\tau = \pi/4 > 0$.
+  \item \leanid{CycleUniformMixing.Challenge.hasUniformMixing_three}: $C_3$ admits instantaneous uniform mixing (witnessed in \leanmod{SmallCases.lean} at $\tau = 2\pi/9 > 0$).
+  \item \leanid{CycleUniformMixing.Challenge.hasUniformMixing_four}: $C_4$ admits instantaneous uniform mixing (witnessed in \leanmod{SmallCases.lean} at $\tau = \pi/4 > 0$).
 \end{enumerate}
 \end{proposition}
 
@@ -365,7 +365,7 @@ Let $z \in \C \setminus \{0\}$ and let $\beta \in \C$ be algebraic over $\Q$ and
 Then $e^z$ and $e^{\beta z}$ cannot both be algebraic over $\Q$.
 \end{theorem}
 
-Note that Theorem~\ref{thm:gelfond-schneider} is equivalent to Hilbert's seventh problem ($\alpha^\beta$ is transcendental for algebraic $\alpha \notin \{0,1\}$ and algebraic irrational $\beta$, taking $z$ to be any logarithm of $\alpha$), and applies directly to exponential arguments $z = 2i\tau$ without choosing a complex logarithm branch.
+Note that Theorem~\ref{thm:gelfond-schneider} is equivalent to Hilbert's seventh problem ($\alpha^\beta$ is transcendental for algebraic $\alpha \notin \{0,1\}$ and algebraic irrational $\beta$: forward by taking $z \neq 0$ to be any logarithm of $\alpha$, and conversely, if $z = 2\pi i k \neq 0$ yields $e^z = 1$, by passing to $z' := z/(2\abs{k})$ so that $e^{z'} = -1 \notin \{0,1\}$ while $(e^{\beta z'})^{2\abs{k}} = e^{\beta z}$), and applies directly to exponential arguments $z = 2i\tau$ without choosing a complex logarithm branch.
 
 \begin{proof}
 Suppose for contradiction that $\alpha := e^z \in \Qbar$ and $\gamma := e^{\beta z} \in \Qbar$.
@@ -434,7 +434,8 @@ Applying the maximum modulus principle to $g_N$ on the circle $\abs{w} = R$ (\le
   \le L_1 L_2 B_{\mathrm{coef}}\, (K_0 N)^{L_1} \exp\!\big(L_2 \abs{z} K_0 N\big).
 \end{equation}
 If $F$ vanished on $S_N$ for all $N \ge M$, taking $w_0 = w_*$ in~\eqref{eq:gs-upper} for arbitrarily large $N$ (with $L_1, L_2, B_{\mathrm{coef}}$ fixed) would force $2^{N^2}$ to be bounded by a sub-Gaussian function of $N$, contradicting $F(w_*) \neq 0$ (\leanid{gelfond_exists_nonvanishing}).
-Thus there exists a minimal integer $N \ge M$ such that $F$ vanishes on $[0, N)^2$ while $F(m_0 + n_0 \beta) \neq 0$ for some $0 \le m_0, n_0 \le N$.
+Let $N_1$ be the smallest positive integer such that $F$ does not vanish identically on $[0, N_1)^2$, and set $N := N_1 - 1$.
+Because $F$ vanishes on $[0, M)^2$, we have $N_1 > M$ and hence $N \ge M$, $F$ vanishes on $[0, N)^2$, and $F(m_0 + n_0 \beta) \neq 0$ for some $0 \le m_0, n_0 \le N$.
 Set $w_0 := m_0 + n_0 \beta$; then $\abs{w_0} \le (1 + \abs{\beta})N$ and $\abs{w_0 - (m + n\beta)} \le (1 + \abs{\beta})N \le (2 + \abs{\beta})N$ for all $0 \le m, n < N$, so~\eqref{eq:gs-upper} holds at $w_0$.
 
 \paragraph{Step~4 (Liouville Norm Lower Bound).}
@@ -557,10 +558,11 @@ Hence each residue-class slice $S_r := \{\omega \in S : r_\omega = r\}$ is a pro
   \item \emph{Case 1 ($p \mid M'$):} Since $\varphi(pM') = p\varphi(M')$, the cyclotomic degree tower gives $[\Q(\zeta_M) : \Q(\zeta_{M'})] = p$.
   Thus $\{1, \zeta_M, \dots, \zeta_M^{p-1}\}$ is linearly independent over $\Q(\zeta_{M'})$, forcing $A_r = 0$ for all $r$, contradicting $A_0 \neq 0$.
   Hence $p \nmid M'$ for every prime $p \mid M$, proving that $M$ is squarefree.
-  \item \emph{Case 2 ($p \nmid M'$):} Here $\varphi(pM') = (p-1)\varphi(M')$, so $[\Q(\zeta_M) : \Q(\zeta_{M'})] = p - 1$.
-  Choosing $u \in \Z$ with $u M' \equiv 1 \pmod p$ sets $\zeta_M^r = \zeta_p^{r'} \zeta_{M'}^{t_r}$, and the minimal polynomial of $\zeta_p$ over $\Q(\zeta_{M'})$ is $\Phi_p(X) = 1 + X + \dots + X^{p-1}$.
-  Thus $\sum_{r=0}^{p-1} \tilde{A}_r \zeta_p^r = 0$ with $\tilde{A}_r \in \Q(\zeta_{M'})$ forces all $p$ coefficients $\tilde{A}_0, \dots, \tilde{A}_{p-1}$ to be equal.
-  Since $\tilde{A}_0 \neq 0$, every residue class $S_r$ ($0 \le r < p$) is nonempty, giving $\abs{S} = \sum_{r=0}^{p-1} \abs{S_r} \ge p$. \qedhere
+  \item \emph{Case 2 ($p \nmid M'$):} Here $\gcd(p, M') = 1$ and $\varphi(pM') = (p-1)\varphi(M')$, so $[\Q(\zeta_M) : \Q(\zeta_{M'})] = p - 1$ and $\Q(\zeta_M) = \Q(\zeta_{M'})(\zeta_p)$ with minimal polynomial $\Phi_p(X) = 1 + X + \dots + X^{p-1}$ of $\zeta_p$ over $\Q(\zeta_{M'})$.
+  Choosing B\'ezout integers $a, b \in \Z$ with $a p + b M' = 1$, every $\omega \in S$ factors uniquely as $\omega = \alpha_\omega \zeta_p^{r'_\omega}$, where $\alpha_\omega := (\omega^p)^a \in \mu_{M'} \subset \Q(\zeta_{M'})$ and $(\omega^{M'})^b = \zeta_p^{r'_\omega}$ ($0 \le r'_\omega < p$), with $r'_\omega = 0 \iff \omega^{M'} = 1$.
+  Grouping by $r' \in \{0, \dots, p-1\}$ gives $\sum_{r'=0}^{p-1} \tilde{A}_{r'} \zeta_p^{r'} = 0$ with $\tilde{A}_{r'} := \sum_{\omega \in S,\, r'_\omega = r'} c(\omega)\alpha_\omega \in \Q(\zeta_{M'})$, which forces $\tilde{A}_0 = \tilde{A}_1 = \dots = \tilde{A}_{p-1}$.
+  Since $1 \in S$ has $r'_1 = 0$ while some $\omega \in S$ has $\omega^{M'} \neq 1$ (so $r'_\omega \neq 0$), the slice $S'_0 := \{\omega \in S : r'_\omega = 0\}$ is nonempty and proper in $S$, so $\tilde{A}_0 \neq 0$ by subsum-minimality.
+  Hence every slice $S'_{r'} := \{\omega \in S : r'_\omega = r'\}$ ($0 \le r' < p$) is nonempty, giving $\abs{S} = \sum_{r'=0}^{p-1} \abs{S'_{r'}} \ge p$. \qedhere
 \end{itemize}
 \end{proof}
 
@@ -739,13 +741,13 @@ By construction:
   Since $\eta$ avoids all nonzero cross vectors in $\mathcal{F}_1$, we obtain $\langle w_0, v \rangle \delta = \langle w_0, \delta \rangle v$, where $\langle w_0, v \rangle \neq 0$ and $\langle w_0, \delta \rangle \neq 0$; hence $\delta$ is a nonzero $\Q$-scalar multiple of $v$.
 \end{itemize}
 
-To propagate the tied minimum of $Q$ to every multiple $G_s = Q \cdot R_s$ ($R_s \neq 0$) without convex geometry (\leanid{mul_support_two_minimizers}), equip $\N^r$ with the two addition-compatible strict total orders
+To propagate the tied minimum of $Q$ to every multiple $G_s = Q \cdot W_s$ ($W_s \neq 0$) without convex geometry (\leanid{mul_support_two_minimizers}), equip $\N^r$ with the two addition-compatible strict total orders
 \begin{align*}
   x <_1 y &\iff \langle w, x \rangle < \langle w, y \rangle \ \vee\ \big(\langle w, x \rangle = \langle w, y \rangle \wedge x <_{\mathrm{lex}} y\big), \\
   x <_2 y &\iff \langle w, x \rangle < \langle w, y \rangle \ \vee\ \big(\langle w, x \rangle = \langle w, y \rangle \wedge y <_{\mathrm{lex}} x\big).
 \end{align*}
-Let $u_1^* := \min_{<_1} \supp(Q)$, $u_2^* := \min_{<_2} \supp(Q)$ (so $u_1^* <_{\mathrm{lex}} u_2^*$ by~(a)), and $\beta_1 := \min_{<_1} \supp(R_s)$, $\beta_2 := \min_{<_2} \supp(R_s)$ (so $\beta_1 \le_{\mathrm{lex}} \beta_2$).
-Because $<_1$ and $<_2$ are strictly additive, $u_1^* + \beta_1$ and $u_2^* + \beta_2$ have unique representations in $\supp(Q) + \supp(R_s)$, cannot cancel in $Q \cdot R_s$, satisfy $u_1^* + \beta_1 <_{\mathrm{lex}} u_2^* + \beta_2$ (hence are distinct), and both minimize $\langle w, \cdot \rangle$ on $\supp(G_s)$.
+Let $u_1^* := \min_{<_1} \supp(Q)$, $u_2^* := \min_{<_2} \supp(Q)$ (so $u_1^* <_{\mathrm{lex}} u_2^*$ by~(a)), and $\beta_1 := \min_{<_1} \supp(W_s)$, $\beta_2 := \min_{<_2} \supp(W_s)$ (so $\beta_1 \le_{\mathrm{lex}} \beta_2$).
+Because $<_1$ and $<_2$ are strictly additive, $u_1^* + \beta_1$ and $u_2^* + \beta_2$ have unique representations in $\supp(Q) + \supp(W_s)$, cannot cancel in $Q \cdot W_s$, satisfy $u_1^* + \beta_1 <_{\mathrm{lex}} u_2^* + \beta_2$ (hence are distinct), and both minimize $\langle w, \cdot \rangle$ on $\supp(G_s)$.
 Setting $a(k) := \langle w, c_k \rangle \in \Q$ ($k \in \Z/n\Z$) and recalling~\eqref{eq:Gs-supp} (where $\langle w, e_{k,s} \rangle = a(k) - a(k+s) + \langle w, D \rangle$), it follows that for \emph{every} $s \in (\Z/n\Z) \setminus \{0\}$,
 \begin{equation}
 \label{eq:double-min}
@@ -770,12 +772,14 @@ Since $-S_{\min} = S_{\min}$ and $-S_{\max} = S_{\max}$, we have $\abs{S_{\min}}
 
 Let $(S_1, S_2)$ be either $(S_{\min}, S_{\max})$ (if $\abs{T_{\min}} \le 1$) or $(S_{\max}, S_{\min})$ (if $\abs{T_{\max}} \le 1$).
 Then $S_1, S_2 \subset \Z/n\Z$ are nonempty, disjoint, symmetric under negation, with $1 \le \abs{S_1} \le 2$ and $1 \le \abs{S_2} \le 4$.
-For any $s \in S_2 - S_1$ (necessarily $s \neq 0$ since $S_1 \cap S_2 = \emptyset$), the extremal difference $A_{\min} - A_{\max}$ of $a(k) - a(k + s)$ (or $a(k) - a(k - s)$ in the swapped case) is attained at every $k$ with $(k, k+s) \in S_1 \times S_2$ (respectively $(k+s, k) \in S_2 \times S_1$).
-Thus~\eqref{eq:double-min} forces every $s \in S_2 - S_1$ to have at least two representations $s = y - x$ with $(x, y) \in S_1 \times S_2$.
+Fix any $s' \in S_2 - S_1$ (necessarily $s' \neq 0$ since $S_1 \cap S_2 = \emptyset$).
+If $(S_1, S_2) = (S_{\min}, S_{\max})$, then the minimum value $A_{\min} - A_{\max}$ of $k \mapsto a(k) - a(k + s')$ is attained at precisely those $k \in \Z/n\Z$ with $(k, k + s') \in S_1 \times S_2$.
+If $(S_1, S_2) = (S_{\max}, S_{\min})$, then setting $s := -s' \neq 0$, the minimum value $A_{\min} - A_{\max}$ of $k \mapsto a(k) - a(k + s) = a(k) - a(k - s')$ is attained at precisely those $k \in \Z/n\Z$ with $(k - s', k) \in S_1 \times S_2$.
+In either case,~\eqref{eq:double-min} forces every $s' \in S_2 - S_1$ to admit at least two representations $s' = y - x$ with $(x, y) \in S_1 \times S_2$.
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-  \item \emph{If $\abs{S_1} = 1$:} Fix any $x_0 \in S_1$ and $y_0 \in S_2$; then $s = y_0 - x_0$ has the unique representation $(x_0, y_0) \in S_1 \times S_2$, contradiction.
+  \item \emph{If $\abs{S_1} = 1$:} Fix any $x_0 \in S_1$ and $y_0 \in S_2$; then $s' = y_0 - x_0$ has the unique representation $(x_0, y_0) \in S_1 \times S_2$, contradiction.
   \item \emph{If $\abs{S_1} = 2$:} Because $-S_1 = S_1$ and $n$ is odd (so $x = -x \iff x = 0$), we must have $S_1 = \{u, -u\}$ for some $u \neq 0$, whence $2u \neq 0$ in $\Z/n\Z$.
-  For every $y \in S_2$, the shift $s = y - u$ must admit a second representation $(-u, y') \in S_1 \times S_2$, forcing $y' = y - 2u \in S_2$.
+  For every $y \in S_2$, the shift $s' = y - (-u) = y + u$ must admit a second representation $(u, y') \in S_1 \times S_2$, forcing $y' = u + s' = y + 2u \in S_2$.
   Hence $S_2$ is invariant under translation by the cyclic subgroup $H_u := \langle 2u \rangle \le \Z/n\Z$, so $S_2$ is a disjoint union of cosets of $H_u$ and $d_u := \ord(2u) \mid \abs{S_2}$.
   Because $n$ is odd and $2u \neq 0$, $d_u$ is an odd divisor of $n$ with $d_u \ge 3$.
   Together with $1 \le \abs{S_2} \le 4$, this forces $d_u = 3$ and $\abs{S_2} = 3$.
@@ -830,7 +834,7 @@ Table~\ref{tab:modules} records the exact module inventory, and Table~\ref{tab:t
 \leanmod{CycleUniformMixing.lean} & 10 & --- & Umbrella public re-export module \\
 \leanmod{Challenge.lean} & 97 & (9) & Pure Mathlib4 Palomar statement interface (zero internal imports) \\
 \leanmod{Solution.lean} & 93 & (9) & Verbatim mirror of \leanmod{Challenge.lean} discharging all 9 theorems via private import \\
-\leanmod{Audit.lean} & 22 & (9) & \texttt{\#print axioms} audit on all 9 theorems + \texttt{rfl} Schanuel alignment check \\
+\leanmod{Audit.lean} & 22 & (9) & \texttt{\#print axioms} audit on all 9 theorems + \texttt{rfl} unfolded-type check for \leanid{SchanuelConjecture} \\
 \midrule
 \textbf{Total (12 Lean files)} & \textbf{7{,}942} & \textbf{9} & Zero \texttt{sorry} outside \leanmod{Challenge.lean}, zero \texttt{native\_decide}, zero custom axioms \\
 \bottomrule
@@ -863,7 +867,7 @@ Cor.~\ref{cor:main}(ii) & \leanid{CycleUniformMixing.Challenge.uniform_mixing_cy
 All verification runs were executed on an 8-core, 50~GiB RAM Linux VM with Lean~4.36.0:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item \emph{Full build:} \texttt{lake build CycleUniformMixing Challenge Solution} completed cleanly across all 7{,}319 build jobs with zero errors.
-  \item \emph{Axiom audit:} \texttt{lake env lean Audit.lean} verified that every one of the 9 exported theorems in \leanid{CycleUniformMixing.Challenge} depends solely on the three standard foundational axioms \texttt{[propext, Classical.choice, Quot.sound]}---with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (no \texttt{native\_decide}), and zero custom axioms---and simultaneously checked by \texttt{rfl} that \leanid{CycleUniformMixing.Challenge.SchanuelConjecture} is definitionally identical to \extcode{OAI.NumberTheory.Transcendence.schanuel}.
+  \item \emph{Axiom audit:} \texttt{lake env lean Audit.lean} verified that every one of the 9 exported theorems in \leanid{CycleUniformMixing.Challenge} depends solely on the three standard foundational axioms \texttt{[propext,} \extcode{Classical.choice,} \extcode{Quot.sound]}---with zero \texttt{sorryAx}, zero \extcode{Lean.ofReduceBool} (no \texttt{native\_decide}), and zero custom axioms---and also checked by \texttt{rfl} the unfolded Lean type of \leanid{CycleUniformMixing.Challenge.SchanuelConjecture}, matching verbatim \extcode{OAI.NumberTheory.Transcendence.schanuel} (with zero external import).
   \item \emph{Dual-kernel Comparator:} Running \texttt{lake env lake comparator} against \texttt{comparator.json} (setting \extcode{challenge_module = "Challenge"}, \extcode{solution_module = "Solution"}, and \extcode{enable_nanoda = true} for all 9 theorem names) completed in 201~seconds with both the independent \texttt{nanoda} kernel and Lean's default kernel accepting the solution (\texttt{Your solution is okay!}).
   \item \emph{Static cross-reference CI:} The zero-Lean-dependency script \extcode{scripts/verify_paper_lean_refs.py} (executed automatically via \extcode{.github/workflows/hygiene_ci.yml}) verifies that all 9/9 declarations in \leanmod{Challenge.lean}, \leanmod{Solution.lean}, \leanmod{Audit.lean}, \texttt{comparator.json}, \texttt{formalization.yaml}, \texttt{README.md}, and \extcode{paper/main.tex} stay synchronized, that no forbidden escape hatch (\texttt{sorry} outside \leanmod{Challenge.lean}, \texttt{admit}, \texttt{native\_decide}, custom \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by}, \texttt{@[extern]}) appears anywhere in the repository, and that all YAML/JSON metadata files parse cleanly.
 \end{enumerate}
@@ -886,32 +890,35 @@ The sharp asymmetry between our unconditional Theorem~\ref{thm:even-cycles} for 
 \subsection{Boundary with Mullin's Question on General and Integral Graphs}
 \label{sec:mullin}
 
-Open Quantum Problem~\texttt{[A36]}~\cite{BrunetonA36} and Coutinho--Guo~\cite[Open Problem~3.1]{CoutinhoGuo2024} also pose Mullin's question asking whether every graph admitting instantaneous uniform mixing has eigenvalues that are roots of unity (or characterizing integral graphs with uniform mixing).
-It is essential to emphasize that the method of Section~\ref{sec:odd} does \emph{not} apply to integral graphs: when all eigenvalues of a graph lie in $\Z$, the $\Q$-span of the spectrum has dimension $r = 1$, so Schanuel's conjecture provides only $\trdeg_{\Q}\Q(i\tau, e^{i\tau}) \ge 1$ and places no algebraic-independence constraint on the spectral exponentials $e^{i\tau\lambda_k} = (e^{i\tau})^{\lambda_k}$ (indeed, integral graphs such as $C_4$ and all hypercubes $Q_d$ genuinely exhibit uniform mixing).
+Open Quantum Problem~\texttt{[A36]}~\cite{BrunetonA36} and Coutinho--Guo~\cite[Open Problem~3.1]{CoutinhoGuo2024} also pose Mullin's question asking whether, whenever a graph $G$ admits instantaneous uniform mixing at time $\tau$, the eigenvalues of the transition matrix $U(\tau) = \exp(i\tau A)$ must be roots of unity (or to find a counterexample).
+It is essential to emphasize that the method of Section~\ref{sec:odd} does \emph{not} apply to integral graphs: when all adjacency eigenvalues $\lambda_k$ of a graph lie in $\Z$, the $\Q$-span of the adjacency spectrum has dimension $r = 1$, so Schanuel's conjecture provides only $\trdeg_{\Q}\Q(i\tau, e^{i\tau}) \ge 1$ and places no algebraic-independence constraint on the transition-matrix eigenvalues $e^{i\tau\lambda_k} = (e^{i\tau})^{\lambda_k}$ (indeed, integral graphs such as $C_4$ and all hypercubes $Q_d$ genuinely exhibit uniform mixing, with transition-matrix eigenvalues that are roots of unity).
 Accordingly, our results resolve solely the Ahmadi--Belk--Tamon--Wendler conjecture for cycle graphs $C_n$.
 
 \subsection{Open Directions Outside the Present Formalization}
 
 Three natural directions remain open for future investigation (all explicitly outside the present Lean~4.36 formalization):
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \emph{Unconditional odd cycles beyond $C_{15}$:} Extending unconditional transcendence or algebraic-elimination techniques to exclude $C_{21}$ and general odd prime-power or composite odd cycles without Schanuel's conjecture remains a major open challenge.
+  \item \emph{Unconditional odd composite cycles beyond $C_{15}$:} Because odd prime cycles $C_p$ ($p \ge 5$) were unconditionally ruled out by Godsil--Mullin--Roy~\cite{GodsilMullinRoy2017} while $C_9$ and $C_{15}$ were unconditionally ruled out by~\cite{GrayPatelYoung2026,CaoZhu2026}, extending unconditional transcendence or algebraic-elimination techniques to exclude $C_{21}$ and general odd composite cycles without Schanuel's conjecture remains a major open challenge.
   \item \emph{Higher-degree odd circulants:} Applying the Schanuel--UFD--Ostrowski pipeline to higher-degree circulant graphs such as $X(\Z/n\Z, \{\pm 1, \pm 2\})$, where the parallel-difference arithmetic over $\Z[\theta_1]$ acquires richer cosine-sum combinations.
   \item \emph{Chiral Aharonov--Bohm cycles:} Investigating uniform mixing for magnetic/Hermitian cycle adjacency matrices with nontrivial flux phases, where the spectral symmetry $\theta_{-k} = \theta_k$ is broken.
 \end{enumerate}
 
 \paragraph{Authorship and AI Transparency Statement.}
 Zhaoting Ye (Independent Researcher, ORCID \href{https://orcid.org/0009-0006-8457-0482}{0009-0006-8457-0482}) is the sole author of this work and bears full responsibility for problem selection, research direction, scientific review, and all academic claims.
-In full transparency, AI assistants (Gemini~4~Neon) were used under the author's direction for mathematical derivation structuring, Lean~4 formalization, static verification scripts, and manuscript drafting.
+In full transparency, AI assistants (Gemini~4~Neon) were used under the author's direction for mathematical derivation structuring, Lean~4 formalization, static verification scripts, manuscript drafting, and pre-submission cross-checking.
 The mathematical correctness of all nine formalized headline theorems in Table~\ref{tab:theorems} is independently guaranteed by the deterministic Lean~4 type-checking kernel and the independent \texttt{nanoda} kernel under Palomar Comparator using standard foundational axioms only.
 
 \FloatBarrier
 
+{\small\raggedright
 \begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}
+\setlength{\parskip}{0pt}
 
 \bibitem{Ahmadi2003}
 A.~Ahmadi, R.~Belk, C.~Tamon, and C.~Wendler,
 \emph{Mixing in continuous quantum walks on graphs},
-Quantum Inf.\ Comput.\ \textbf{3} (2003), 611--620,
+Quantum Inf.\ Comput.\ \textbf{3}(6) (2003), 611--618,
 \href{https://arxiv.org/abs/quant-ph/0209106}{arXiv:quant-ph/0209106}.
 
 \bibitem{Adamczak2003}
@@ -919,22 +926,30 @@ W.~Adamczak, K.~Andrew, P.~Hernberg, and C.~Tamon,
 \emph{A note on graphs resistant to quantum uniform mixing},
 \href{https://arxiv.org/abs/quant-ph/0308073}{arXiv:quant-ph/0308073} (2003).
 
+\bibitem{Adamczak2007}
+W.~Adamczak, K.~Andrew, L.~Bergen, D.~Ethier, P.~Hernberg, J.~Lin, and C.~Tamon,
+\emph{Non-uniform mixing of quantum walk on cycles},
+Int.\ J.\ Quantum Inf.\ \textbf{5}(6) (2007), 781--793,
+\href{https://arxiv.org/abs/0708.2096}{arXiv:0708.2096}.
+
 \bibitem{Carlson2007}
 W.~Carlson, A.~Ford, E.~Harris, J.~Rosen, C.~Tamon, and K.~Wrobel,
 \emph{Universal mixing of quantum walk on graphs},
-Quantum Inf.\ Comput.\ \textbf{7} (2007), 738--751,
+Quantum Inf.\ Comput.\ \textbf{7}(8) (2007), 738--751,
 \href{https://arxiv.org/abs/quant-ph/0608044}{arXiv:quant-ph/0608044}.
 
 \bibitem{GodsilMullinRoy2017}
 C.~Godsil, N.~Mullin, and A.~Roy,
 \emph{Uniform mixing and association schemes},
 Electron.\ J.\ Combin.\ \textbf{24}(3) (2017), P3.22,
+\href{https://doi.org/10.37236/4745}{doi:10.37236/4745},
 \href{https://arxiv.org/abs/1301.5889}{arXiv:1301.5889}.
 
 \bibitem{CoutinhoGuo2024}
 G.~Coutinho and K.~Guo,
 \emph{Selected open problems in continuous-time quantum walks},
 Special Matrices \textbf{12} (2024), 20240025,
+\href{https://doi.org/10.1515/spma-2024-0025}{doi:10.1515/spma-2024-0025},
 \href{https://arxiv.org/abs/2404.02236}{arXiv:2404.02236}.
 
 \bibitem{BrunetonA36}
@@ -943,16 +958,14 @@ J.-P.~Bruneton,
 \url{https://openquantumproblems.com/p/A36}.
 
 \bibitem{CaoZhu2026}
-Cao and Zhu,
-Preprint (2026),
-\href{https://arxiv.org/abs/2607.04207}{arXiv:2607.04207}
-(partial small-odd-cycle exclusion as reported in~\cite{BrunetonA36}).
+X.~Cao and C.~Zhu,
+\emph{Uniform mixing and $\varepsilon$-uniform mixing on cycles},
+\href{https://arxiv.org/abs/2607.04207}{arXiv:2607.04207} (2026).
 
 \bibitem{GrayPatelYoung2026}
-Gray, Patel, and Young,
-Preprint (2026),
-\href{https://arxiv.org/abs/2607.28345}{arXiv:2607.28345}
-(partial small-odd-cycle exclusion as reported in~\cite{BrunetonA36}).
+A.~Gray, P.~Patel, and I.~Young,
+\emph{The cycle $C_9$ does not admit uniform mixing},
+\href{https://arxiv.org/abs/2607.28345}{arXiv:2607.28345} (2026).
 
 \bibitem{Gelfond1934}
 A.~O.~Gelfond,
@@ -979,5 +992,6 @@ commit \texttt{\seqsplit{d8a83e95f2784780115951f4e26343f0de305676}} (2026),
 \url{https://github.com/openai/math}.
 
 \end{thebibliography}
+}
 
 \end{document}

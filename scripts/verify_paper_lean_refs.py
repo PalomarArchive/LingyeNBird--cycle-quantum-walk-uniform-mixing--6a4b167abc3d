@@ -7,20 +7,25 @@ Checks:
 2. comparator.json contains the exact same 9 unique `CycleUniformMixing.Challenge.<name>` entries
    (with challenge_module = Challenge, solution_module = Solution, enable_nanoda = true, and
    permitted_axioms subset of {propext, Quot.sound, Classical.choice}).
-3. Challenge.lean and Solution.lean both declare all 9 theorems and share identical public
-   definitions (`cycleAdj`, `cycleWalk`, `HasUniformMixing`, `SchanuelConjecture`, `cycleEig`).
+3. Challenge.lean and Solution.lean both declare all 9 theorems and share verbatim identical
+   `public import` headers and 5 public definitions (`cycleAdj`, `cycleWalk`, `HasUniformMixing`,
+   `SchanuelConjecture`, `cycleEig`).
 4. Pure-kernel hygiene: zero `sorry`, `admit`, `native_decide`, custom `axiom`, `unsafe`,
    `implemented_by`, or `@[extern` in all 11 proof/audit Lean files (and zero of those except
    `sorry` in Challenge.lean).
-5. Metadata & syntax validity: formalization.yaml (v0.4, 9/9 aligned, balanced parentheses/brackets),
-   CITATION.cff (1.2.0), .zenodo.json (MIT, software), and zero fabricated/placeholder Zenodo DOIs.
-6. Zero dead references to gitignored `refs/` across all tracked public/documentation files.
+5. Metadata & syntax validity: formalization.yaml (v0.4, 9/9 aligned, balanced parentheses/brackets,
+   consistent `review` block with no bogus reviewer placeholders), CITATION.cff (1.2.0, required
+   fields, title match), .zenodo.json (MIT, software, creators/ORCID, keywords, title match), and
+   zero fabricated/placeholder Zenodo DOIs.
+6. Zero dead references to gitignored `refs/` and zero forbidden overclaiming/hype phrases across
+   all tracked public/documentation files.
 7. Cross-references: all 9/9 exported `CycleUniformMixing.Challenge.<name>` theorems are cited in
    paper/main.tex, README.md, and formalization.yaml; every `\leanid{...}`, `\leanmod{...}`, and
    qualified `CycleUniformMixing.*` reference in paper/**/*.tex resolves to a real declaration or
-   file in this repository.
-8. Live line-count synchronization: actual core (8 modules) and total (12 Lean files) line counts
-   match the figures reported in README.md, formalization.yaml, .zenodo.json, and paper/main.tex.
+   file in this repository; and all LaTeX `\ref`/`\eqref` and `\cite`/`\bibitem` keys match cleanly.
+8. Live line-count synchronization: actual per-file, core (8 modules), and total (12 Lean files)
+   line counts match the figures reported in README.md, formalization.yaml, .zenodo.json, and
+   paper/main.tex.
 """
 from __future__ import annotations
 
@@ -202,6 +207,27 @@ def main() -> int:
         if pub_def not in challenge_decls or pub_def not in solution_decls:
             errors.append(f"Public definition `{pub_def}` missing from Challenge.lean or Solution.lean")
 
+    # 3b. Verbatim alignment of `public import` headers and the 5 public `def` blocks
+    ch_text = CHALLENGE.read_text(encoding="utf-8")
+    sol_text = SOLUTION.read_text(encoding="utf-8")
+    ch_pub_imports = [ln.strip() for ln in ch_text.splitlines() if ln.strip().startswith("public import ")]
+    sol_pub_imports = [ln.strip() for ln in sol_text.splitlines() if ln.strip().startswith("public import ")]
+    if ch_pub_imports != sol_pub_imports:
+        errors.append("Challenge.lean and Solution.lean `public import` headers differ")
+
+    def extract_public_defs_block(src: str) -> str:
+        m = re.search(
+            r"(namespace CycleUniformMixing\.Challenge\b.*?)(?=\ntheorem hasUniformMixing_three\b)",
+            src,
+            re.DOTALL,
+        )
+        return m.group(1).strip() if m else ""
+
+    ch_defs_block = extract_public_defs_block(ch_text)
+    sol_defs_block = extract_public_defs_block(sol_text)
+    if not ch_defs_block or ch_defs_block != sol_defs_block:
+        errors.append("Challenge.lean and Solution.lean public definition blocks are not verbatim identical")
+
     # 4. Pure-kernel hygiene across all 12 Lean files
     forbid_proof = [
         (r"\bsorry\b", "sorry"),
@@ -245,28 +271,77 @@ def main() -> int:
         )
     walk_yaml_strings(fy, "formalization.yaml", errors)
 
+    review_block = fy.get("review", {})
+    valid_review_statuses = {"unchecked", "self-assessed", "agent-reviewed", "human-reviewed", "peer-reviewed"}
+    if review_block.get("status") not in valid_review_statuses:
+        errors.append(f"Unexpected formalization.yaml review.status: {review_block.get('status')}")
+    reviewers = review_block.get("reviewers", [])
+    if not isinstance(reviewers, list):
+        errors.append("formalization.yaml review.reviewers must be a list")
+    else:
+        for r in reviewers:
+            if not isinstance(r, str) or r.strip().lower() in {"", "none", "n/a", "tbd", "pending"}:
+                errors.append(f"Bogus sentinel entry in formalization.yaml review.reviewers: {r!r}")
+    if not isinstance(review_block.get("notes"), str) or not review_block["notes"].strip():
+        errors.append("formalization.yaml review.notes must be a non-empty string")
+
+    proj_title = fy.get("project", {}).get("name", "")
     cff = yaml.safe_load(CITATION.read_text(encoding="utf-8"))
     if cff.get("cff-version") != "1.2.0":
         errors.append(f"Unexpected CITATION.cff cff-version: {cff.get('cff-version')}")
     if "doi" in cff:
         errors.append("CITATION.cff must not contain a placeholder/unminted DOI before Zenodo v1.0 release")
+    if cff.get("title") != proj_title:
+        errors.append("CITATION.cff title does not match formalization.yaml project.name")
+    if cff.get("license") != "MIT":
+        errors.append(f"Unexpected CITATION.cff license: {cff.get('license')}")
+    if not cff.get("repository-code") or not cff.get("version"):
+        errors.append("CITATION.cff must define non-empty repository-code and version")
+    cff_authors = cff.get("authors", [])
+    if not cff_authors or not all(
+        a.get("family-names") and a.get("given-names") and a.get("orcid") for a in cff_authors
+    ):
+        errors.append("CITATION.cff authors must include family-names, given-names, and orcid")
 
     zj = json.loads(ZENODO.read_text(encoding="utf-8"))
     if zj.get("license") != "MIT":
         errors.append(f"Unexpected .zenodo.json license: {zj.get('license')}")
     if zj.get("upload_type") != "software":
         errors.append(f"Unexpected .zenodo.json upload_type: {zj.get('upload_type')}")
+    if zj.get("title") != proj_title:
+        errors.append(".zenodo.json title does not match formalization.yaml project.name")
+    zj_creators = zj.get("creators", [])
+    if not zj_creators or not all(c.get("name") and c.get("orcid") for c in zj_creators):
+        errors.append(".zenodo.json creators must be non-empty with name and orcid")
+    if not isinstance(zj.get("description"), str) or len(zj["description"].strip()) < 100:
+        errors.append(".zenodo.json description is missing or too short")
+    if not isinstance(zj.get("keywords"), list) or len(zj["keywords"]) < 3:
+        errors.append(".zenodo.json keywords must be a non-empty list (>= 3 keywords)")
 
-    # 6. Zero dead `refs/` links and zero fabricated Zenodo DOIs in tracked docs/metadata
+    # 6. Zero dead `refs/` links, zero fabricated Zenodo DOIs, and forbidden hype/error phrase guard
     public_files = [README, FORMALIZATION, ZENODO, CITATION] + TEX_FILES
     if (REPO / "docs" / "proof_blueprint.md").is_file():
         public_files.append(REPO / "docs" / "proof_blueprint.md")
+    forbidden_prose = [
+        (r"\bfirst in history\b", "unsupported priority claim 'first in history'"),
+        (r"\bfirst Lean formalization\b", "unsupported priority claim 'first Lean formalization'"),
+        (r"\bfirst ever\b", "unsupported priority claim 'first ever'"),
+        (r"\bevery declaration in the library\b", "overclaiming Audit.lean scope"),
+        (r"\bproves Schanuel'?s conjecture unconditionally\b", "false unconditional Schanuel claim"),
+        (r"\bRule 9b\b", "internal workflow jargon 'Rule 9b'"),
+        (r"\b611[-–—]+620\b", "wrong Ahmadi2003 page range 611-620 (should be 611-618)"),
+        (r"\bgraph admitting (?:instantaneous )?uniform mixing has eigenvalues that are roots of unity\b",
+         "incorrect statement of Mullin's question (must refer to eigenvalues of U(tau), not the graph)"),
+    ]
     for pf in public_files:
         text = pf.read_text(encoding="utf-8")
         if re.search(r"(?<![A-Za-z0-9_])refs/", text):
             errors.append(f"Gitignored `refs/` path reference found in {pf.relative_to(REPO)}")
-        if pf != (REPO / "docs" / "proof_blueprint.md") and "10.5281/zenodo." in text:
+        if "10.5281/zenodo." in text:
             errors.append(f"Unminted/placeholder Zenodo DOI found in {pf.relative_to(REPO)}")
+        for pat, desc in forbidden_prose:
+            if re.search(pat, text, re.IGNORECASE):
+                errors.append(f"Forbidden phrase ({desc}) found in {pf.relative_to(REPO)}")
 
     # 7. Cross-reference checks in README.md and paper/**/*.tex
     readme_text = README.read_text(encoding="utf-8")
@@ -332,9 +407,30 @@ def main() -> int:
                             f"in {tf.relative_to(REPO)}"
                         )
 
-    # 8. Live line-count consistency
-    core_lines = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in CORE_FILES)
-    total_lines = sum(len(p.read_text(encoding="utf-8").splitlines()) for p in ALL_LEAN_FILES)
+        # 7e. LaTeX \ref/\eqref and \cite/\bibitem integrity across paper/**/*.tex
+        tex_labels = set(re.findall(r"\\label\{([^}]+)\}", combined_raw))
+        tex_refs = set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}", combined_raw))
+        missing_labels = sorted(tex_refs - tex_labels)
+        if missing_labels:
+            errors.append(f"Undefined LaTeX \\ref/\\eqref target(s) in paper/: {missing_labels}")
+
+        tex_bibitems = set(re.findall(r"\\bibitem\{([^}]+)\}", combined_raw))
+        tex_cites: set[str] = set()
+        for m in re.finditer(r"\\cite(?:\[[^\]]*\])?\{([^}]+)\}", combined_raw):
+            for key in m.group(1).split(","):
+                if key.strip():
+                    tex_cites.add(key.strip())
+        missing_bibs = sorted(tex_cites - tex_bibitems)
+        uncited_bibs = sorted(tex_bibitems - tex_cites)
+        if missing_bibs:
+            errors.append(f"Undefined LaTeX \\cite key(s) in paper/: {missing_bibs}")
+        if uncited_bibs:
+            errors.append(f"Uncited \\bibitem key(s) in paper/: {uncited_bibs}")
+
+    # 8. Live line-count consistency (subtotals, totals, and per-file inventory tables)
+    file_line_counts = {p: len(p.read_text(encoding="utf-8").splitlines()) for p in ALL_LEAN_FILES}
+    core_lines = sum(file_line_counts[p] for p in CORE_FILES)
+    total_lines = sum(file_line_counts.values())
     core_str = f"{core_lines:,}"
     total_str = f"{total_lines:,}"
     for pf in [README, FORMALIZATION, ZENODO]:
@@ -351,6 +447,14 @@ def main() -> int:
             errors.append(
                 f"Line-count mismatch in paper/*.tex (expected core={core_tex}, total={total_tex})"
             )
+        for lp, nlines in file_line_counts.items():
+            rel = str(lp.relative_to(REPO))
+            n_md = f"{nlines:,}"
+            n_tex = n_md.replace(",", "{,}")
+            if not re.search(rf"{re.escape(rel)}.*?\|\s*{re.escape(n_md)}\s*\|", readme_text):
+                errors.append(f"Per-file line count mismatch in README.md for {rel} (expected {n_md})")
+            if not re.search(rf"\\leanmod\{{{re.escape(rel)}\}}\s*&\s*{re.escape(n_tex)}\s*&", tex_raw):
+                errors.append(f"Per-file line count mismatch in paper/*.tex for {rel} (expected {n_tex})")
 
     if errors:
         print("VERIFICATION FAILED:")
@@ -358,11 +462,11 @@ def main() -> int:
             print("  -", e)
         return 1
 
-    print(f"OK: {len(audited)}/9 Audit.lean theorems and SchanuelConjecture rfl alignment verified.")
-    print(f"OK: {len(compared)}/9 comparator.json theorems verified across Challenge.lean, Solution.lean, core modules, formalization.yaml, README.md, and paper/main.tex.")
-    print(f"OK: Pure-kernel hygiene passed across {len(ALL_LEAN_FILES)} Lean files ({core_str} core lines / {total_str} total lines; 0 sorry/admit/native_decide/custom axiom in proof files).")
-    print("OK: formalization.yaml (v0.4, balanced delimiters), CITATION.cff, and .zenodo.json validated with zero placeholder DOIs.")
-    print("OK: Zero gitignored refs/ references; all \\leanid{...}, \\leanmod{...}, and qualified CycleUniformMixing.* references resolved.")
+    print(f"OK: {len(audited)}/9 Audit.lean theorems and SchanuelConjecture rfl unfolded-type check verified.")
+    print(f"OK: {len(compared)}/9 comparator.json theorems and verbatim Challenge/Solution public interface verified across core modules, formalization.yaml, README.md, and paper/main.tex.")
+    print(f"OK: Pure-kernel hygiene and per-file line counts passed across {len(ALL_LEAN_FILES)} Lean files ({core_str} core lines / {total_str} total lines; 0 sorry/admit/native_decide/custom axiom in proof files).")
+    print("OK: formalization.yaml (v0.4, balanced delimiters, clean review block), CITATION.cff, and .zenodo.json validated with zero placeholder DOIs.")
+    print("OK: Zero gitignored refs/ links, zero forbidden prose phrases; all \\leanid, \\leanmod, qualified CycleUniformMixing.*, LaTeX \\ref/\\label, and \\cite/\\bibitem references resolved.")
     return 0
 
 

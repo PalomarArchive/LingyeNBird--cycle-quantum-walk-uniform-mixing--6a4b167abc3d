@@ -6,7 +6,8 @@
 > **Status**: All 6 mathematical audit points and boundary cases are **100% closed with zero gaps**:
 > - Positive cases $n = 3, 4$: **100% unconditional**.
 > - All even cycles $C_{2m}$ ($m \ge 3$): **100% unconditional** (via a completely self-contained, derivative-free formalization of the **Gelfond–Schneider theorem** + bipartite 4-divisibility).
-> - All odd cycles $C_n$ ($n \ge 5$ odd, including all non-squarefree odd $n$): **conditional solely on an explicit `Prop` hypothesis `SchanuelConjecture` definitionally identical to `OAI.NumberTheory.Transcendence.schanuel`**, with zero custom axioms, zero `sorry`, and zero `native_decide`.
+> - All odd cycles $C_n$ ($n \ge 5$ odd, including all non-squarefree odd $n$): **conditional solely on an explicit `Prop` hypothesis `SchanuelConjecture` whose unfolded Lean type matches `OAI.NumberTheory.Transcendence.schanuel` verbatim (with zero external import)**, with zero custom axioms, zero `sorry`, and zero `native_decide`.
+> - Scope boundary: resolves solely the Ahmadi–Belk–Tamon–Wendler cycle-graph conjecture in `[A36]` and does not address Mullin's companion question (Coutinho–Guo 2024, Open Problem 3.1: whether $U(\tau)$ has eigenvalues that are roots of unity on general/integral graphs).
 
 ---
 
@@ -108,7 +109,7 @@ Suppose for contradiction that $\alpha := e^z \in \overline{\mathbb{Q}}$ and $\g
    $$D^{L_1 + 2 M L_2} (m + n\beta)^j \alpha^{km} \gamma^{kn} = D^{L_1 - j}(Dm + n x_1)^j \cdot D^{M L_2 - km} x_2^{km} \cdot D^{M L_2 - kn} x_3^{kn}$$
    expands in the $Q$ spanning monomials $\{x_1^a x_2^b x_3^c\}$ with integer coefficients bounded in absolute value by $A := (C_0 M)^{L_1} C_1^{M L_2}$ (for constants $C_0, C_1 \ge 2$ depending only on $D, H_1, H_2, H_3$).
    Setting all $Q M^2$ integer coordinates equal to $0$ gives $m_{\text{eq}} := Q M^2$ homogeneous linear equations over $\mathbb{Z}$ in $2 m_{\text{eq}} = L_1 L_2$ unknowns $c_{j,k} \in \mathbb{Z}$.
-   By the pigeonhole principle on $\{0, 1, \dots, B\}^{2 m_{\text{eq}}}$ with $B := 2 m_{\text{eq}} A$ (since $(B+1)^2 > 2 m_{\text{eq}} A B + 1$), there exists a **nonzero** integer vector $c \in \mathbb{Z}^{L_1 \times L_2}$ with $\|c\|_\infty \le B$ such that **$F(m + n\beta) = 0$ for all $0 \le m, n < M$**.
+   By the pigeonhole principle on $\{0, 1, \dots, B\}^{2 m_{\text{eq}}}$ with $B := 4 m_{\text{eq}} A$ and box bound $M_{\text{box}} = 2 m_{\text{eq}} A B$ (since $(B+1)^2 = 4 m_{\text{eq}} A B + 2B + 1 > 2 M_{\text{box}} + 1$), there exists a **nonzero** integer vector $c \in \mathbb{Z}^{L_1 \times L_2}$ with $\|c\|_\infty \le B$ such that **$F(m + n\beta) = 0$ for all $0 \le m, n < M$**.
 3. **Non-Vanishing & Minimal Nonzero Grid Size $N \ge M$**:
    - Along the ray $w_s = s\overline{z}$ ($s \to +\infty$, $z w_s = s|z|^2 > 0$), the unique term $(j_{\max}, k_{\max})$ with maximal $k$ (and maximal $j$ for that $k$) dominates, so $\exists w_* \in \mathbb{C}$ with $F(w_*) \neq 0$.
    - Since $\beta \notin \mathbb{Q}$, the points $\{m + n\beta : m, n \in \mathbb{N}\}$ are pairwise distinct.
@@ -175,11 +176,11 @@ Let $S := \operatorname{supp}(Q) \subset \mathbb{Q}^r$ ($|S| \ge 2$) and $\Delta
    - Set $w := w_0 + s_* \eta \in \mathbb{Q}^r$ and $v := u_2 - u_1 \neq 0$. Then:
      - **(a)** $\langle w, u_1 \rangle = \langle w, u_2 \rangle = \min_{u \in S} \langle w, u \rangle$ ($u_1 \neq u_2$);
      - **(b)** For every $\delta \in \Delta$, $\langle w, \delta \rangle = 0 \implies \langle \eta, \langle w_0, v \rangle \delta - \langle w_0, \delta \rangle v \rangle = 0 \implies \delta \parallel_{\mathbb{Q}} v$!
-3. **Lexicographic Propagation to $G_s = Q \cdot R_s$**:
+3. **Lexicographic Propagation to $G_s = Q \cdot W_s$**:
    Define the two addition-compatible strict total orders on $\mathbb{Z}^r$:
    $$x <_1 y \iff \langle w, x \rangle < \langle w, y \rangle \;\vee\; (\langle w, x \rangle = \langle w, y \rangle \wedge x <_{\text{lex}} y),$$
    $$x <_2 y \iff \langle w, x \rangle < \langle w, y \rangle \;\vee\; (\langle w, x \rangle = \langle w, y \rangle \wedge y <_{\text{lex}} x).$$
-   Let $u_1^* = \min_{<_1} \operatorname{supp}(Q)$, $u_2^* = \min_{<_2} \operatorname{supp}(Q)$ (so $u_1^* <_{\text{lex}} u_2^*$ by (a)), and $\beta_1 = \min_{<_1} \operatorname{supp}(R_s)$, $\beta_2 = \min_{<_2} \operatorname{supp}(R_s)$ (so $\beta_1 \le_{\text{lex}} \beta_2$).
+   Let $u_1^* = \min_{<_1} \operatorname{supp}(Q)$, $u_2^* = \min_{<_2} \operatorname{supp}(Q)$ (so $u_1^* <_{\text{lex}} u_2^*$ by (a)), and $\beta_1 = \min_{<_1} \operatorname{supp}(W_s)$, $\beta_2 = \min_{<_2} \operatorname{supp}(W_s)$ (so $\beta_1 \le_{\text{lex}} \beta_2$).
    Then $u_1^* + \beta_1$ and $u_2^* + \beta_2$ are **two distinct** elements of $\operatorname{supp}(G_s)$ both minimizing $\langle w, \cdot \rangle$ on $\operatorname{supp}(G_s)$!
    Consequently, for **every** $s \in (\mathbb{Z}/n\mathbb{Z}) \setminus \{0\}$, letting $a(k) := \langle w, c_k \rangle$:
    $$\min_{k \in \mathbb{Z}/n\mathbb{Z}} \big(a(k) - a(k + s)\big) \quad \text{is attained at } \ge 2 \text{ distinct } k \in \mathbb{Z}/n\mathbb{Z}!$$
@@ -189,7 +190,7 @@ Let $S := \operatorname{supp}(Q) \subset \mathbb{Q}^r$ ($|S| \ge 2$) and $\Delta
 > For every odd $n \ge 5$ ($n = 2m + 1$), there do NOT exist $q \in \mathbb{Q}^\times$ and distinct pairs $(a, b) \neq (c, d)$ with $0 \le a < b \le m$, $0 \le c < d \le m$ such that $\theta_a - \theta_b = q(\theta_c - \theta_d)$.
 
 **Complete Proof**:
-1. **Mann (1965) Theorem 1** (proved in 20 lines in `MannTheorem.lean`):
+1. **Mann (1965) Theorem 1** (proved self-contained in `MannTheorem.lean`):
    If $\sum_{\omega \in T} c(\omega) \omega = 0$ is subsum-minimal ($c(\omega) \in \mathbb{Q}^\times$, $1 \in T$, all $\omega \in \mu_M$ with $M \ge 1$ minimal), then for any prime $p \mid M$ writing $M = p M'$:
    - If $p \mid M'$: $[\mathbb{Q}(\zeta_M) : \mathbb{Q}(\zeta_{M'})] = p$ gives $\{1, \zeta_M, \dots, \zeta_M^{p-1}\}$ linearly independent over $\mathbb{Q}(\zeta_{M'})$, splitting the sum by exponent mod $p$ into vanishing subsums, contradicting minimality! Hence $M$ is **squarefree**.
    - If $p \nmid M'$: $[\mathbb{Q}(\zeta_M) : \mathbb{Q}(\zeta_{M'})] = p - 1$ with minimal polynomial $\Phi_p$ forces all $p$ residue-class subsums to be equal and nonzero, hence $|T| \ge p$!
@@ -218,18 +219,18 @@ Let $S := \operatorname{supp}(Q) \subset \mathbb{Q}^r$ ($|S| \ge 2$) and $\Delta
    - All 1378 pairs $(a', b')$ with $0 \le a' < b' \le 52$ satisfy $d_0(a', b') \neq 0$ in $\mathbb{F}_{211}$.
    - Hence $(u \bmod 211) d(a', b') = (v \bmod 211) d(c', d')$ with $\gcd(u, v) = 1$ forces $211 \nmid u, v$ and equality of projective keys
      $$\operatorname{key}(a', b') := \big((d_1/d_0) \bmod 211\big) \cdot 211 + \big((d_2/d_0) \bmod 211\big).$$
-   - A balanced depth-6 binary bucket-trie (`buildTrieTree 6 0`, 64 buckets keyed by `key % 64`, max bucket size 34, max kernel recursion depth 71) verification (`decide`, zero `native_decide`) proves all 1378 keys are pairwise distinct, hence $(a', b') = (c', d')$, contradiction!
+   - A balanced depth-6 binary bucket-trie (`buildTrieTree 6 0`, 64 buckets keyed by `key % 64`, bucket sizes 11–34) verification (`decide`, zero `native_decide`) proves all 1378 keys are pairwise distinct, hence $(a', b') = (c', d')$, contradiction!
 
-### 3.5 Step 5: Unified 12-Line Group-Theoretic Extremum Contradiction
+### 3.5 Step 5: Unified Group-Theoretic Extremum Contradiction
 By Step 3(b) and Step 4, at most one unordered pair $\{x, y\} \subset \{0, \dots, m\}$ has $a(x) = a(y)$.
 Let $A_{\min} := \min_{k} a(k)$, $A_{\max} := \max_{k} a(k)$, $S_{\min} := \{k \in \mathbb{Z}/n\mathbb{Z} : a(k) = A_{\min}\}$, $S_{\max} := \{k \in \mathbb{Z}/n\mathbb{Z} : a(k) = A_{\max}\}$.
 - Since $m \ge 2$ ($|\{0, \dots, m\}| \ge 3$), $A_{\min} < A_{\max}$, so $S_{\min} \cap S_{\max} = \emptyset$.
 - Both $S_{\min}$ and $S_{\max}$ are symmetric ($-S = S$), and at least one of $T_{\min} = S_{\min} \cap \{0, \dots, m\}$, $T_{\max} = S_{\max} \cap \{0, \dots, m\}$ has size $1$, while the other has size $\in \{1, 2\}$.
 - Swapping $(S_{\min}, S_{\max})$ corresponds to $s \mapsto -s$, so let $(S_1, S_2)$ be the ordered pair with $|T_1| = 1$ ($|S_1| \in \{1, 2\}$) and $|T_2| \in \{1, 2\}$ ($|S_2| \in \{1, 2, 3, 4\}$).
-- For any $s \neq 0$ with $s \in S_2 - S_1$, $\min_k(a(k) - a(k + s)) = A_{\min} - A_{\max}$ (or symmetrically $s \in S_{\max} - S_{\min}$), attained at exactly $|\{(x, y) \in S_1 \times S_2 : y - x = s\}|$ indices.
-- Suppose for contradiction every $s \in S_2 - S_1$ has $\ge 2$ representations:
-  - **If $|S_1| = 1$** ($S_1 = \{0\}$): pick any $y_0 \in S_2$; then $s = y_0$ has the unique representation $(0, y_0)$, contradiction.
-  - **If $|S_1| = 2$** ($S_1 = \{u, -u\}$, $u \neq 0$, hence $2u \neq 0$ as $n$ is odd): for every $y \in S_2$, $s = y - u$ must have a second representation $(-u, y')$, forcing $y' = y - 2u \in S_2$. Thus $S_2$ is a disjoint union of cosets of $H = \langle 2u \rangle \le \mathbb{Z}/n\mathbb{Z}$, so $d := \operatorname{ord}(2u) \mid |S_2|$.
+- For any $s' \in S_2 - S_1$ ($s' \neq 0$), $\min_k(a(k) - a(k + s')) = A_{\min} - A_{\max}$ (if $(S_1, S_2) = (S_{\min}, S_{\max})$) or $\min_k(a(k) - a(k - s')) = A_{\min} - A_{\max}$ (if $(S_1, S_2) = (S_{\max}, S_{\min})$), attained at exactly $|\{(x, y) \in S_1 \times S_2 : y - x = s'\}|$ indices.
+- Suppose for contradiction every $s' \in S_2 - S_1$ has $\ge 2$ representations:
+  - **If $|S_1| = 1$** ($S_1 = \{0\}$): pick any $y_0 \in S_2$; then $s' = y_0$ has the unique representation $(0, y_0)$, contradiction.
+  - **If $|S_1| = 2$** ($S_1 = \{u, -u\}$, $u \neq 0$, hence $2u \neq 0$ as $n$ is odd): for every $y \in S_2$, $s' = y - (-u) = y + u$ must have a second representation $(u, y')$, forcing $y' = y + 2u \in S_2$. Thus $S_2$ is a disjoint union of cosets of $H = \langle 2u \rangle \le \mathbb{Z}/n\mathbb{Z}$, so $d := \operatorname{ord}(2u) \mid |S_2|$.
   - Since $n$ is odd and $2u \neq 0$, $d$ is an odd divisor of $n$ with $d \ge 3$. With $1 \le |S_2| \le 4$, the only possibility is $d = 3$ and $|S_2| = 3$.
   - Since $-S_2 = S_2$ has odd size $3$, negation fixes some $y_0 \in S_2$, forcing $2y_0 = 0 \implies y_0 = 0 \in S_2$, so $S_2 = H = \{0, 2u, -2u\}$.
   - Finally, $3(2u) = 0 \implies 3u = 0$ (as $n$ is odd), so $u = -2u \in H = S_2$, contradicting $S_1 \cap S_2 = \emptyset$! $\blacksquare$
@@ -260,9 +261,9 @@ CycleUniformMixing/Basic.lean              (A_n, U_n(τ), HasUniformMixing, DFT,
 │       └── CycleUniformMixing/SchanuelOstrowski.lean (Step 1-3 + Step 5 -> odd C_n)
 └── CycleUniformMixing/Main.lean           (combines SmallCases + EvenCycles + SchanuelOstrowski)
 CycleUniformMixing.lean                    (umbrella public import)
-Challenge.lean                             (Mathlib-only audited statement surface, Rule 9b clean)
+Challenge.lean                             (Mathlib-only audited statement surface)
 Solution.lean                              (verbatim mirror + private import CycleUniformMixing)
 Audit.lean                                 (#print axioms for all exported theorems)
 ```
 
-*(Note: Extensions to odd circulants $X(\mathbb{Z}_n, \{\pm 1, \pm 2\})$ and chiral Aharonov–Bohm cycles $\vec{C}_n(\pi/2)$ are reserved as follow-up corollaries in the paper so that the primary `[A36]` formalization remains maximally clean, self-contained, and fast under dual-kernel verification.)*
+*(Note: Extensions to odd circulants $X(\mathbb{Z}_n, \{\pm 1, \pm 2\})$ and chiral Aharonov–Bohm cycles $\vec{C}_n(\pi/2)$ are explicitly outside the present formalization and discussed as open future directions in Section 7.3 of `paper/main.pdf`, keeping the primary `[A36]` formalization maximally clean, self-contained, and fast under dual-kernel verification.)*

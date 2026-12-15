@@ -31,11 +31,12 @@ jobs:
 
           pdf = pathlib.Path("paper/main.pdf")
           assert pdf.is_file() and pdf.stat().st_size > 10_000, "Missing or truncated paper/main.pdf"
+          assert pdf.read_bytes().startswith(b"%PDF-"), "paper/main.pdf lacks valid %PDF- header"
 
           tc = pathlib.Path("lean-toolchain").read_text(encoding="utf-8").strip()
           assert tc == "leanprover/lean4:v4.36.0", f"Unexpected lean-toolchain: {tc}"
 
-          for ext in ("*.aux", "*.log", "*.out", "*.bbl", "*.blg"):
+          for ext in ("*.aux", "*.log", "*.out", "*.bbl", "*.blg", "*.xdv", "*.toc", "*.fls", "*.fdb_latexmk", "*.synctex.gz"):
               leftovers = list(pathlib.Path("paper").glob(ext))
               assert not leftovers, f"Untracked LaTeX build artifact left in paper/: {leftovers}"
 
