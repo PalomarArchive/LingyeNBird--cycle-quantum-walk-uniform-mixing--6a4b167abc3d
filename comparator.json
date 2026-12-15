@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CycleUniformMixing.Challenge.hasUniformMixing_three",
+    "CycleUniformMixing.Challenge.hasUniformMixing_four",
+    "CycleUniformMixing.Challenge.gelfond_schneider",
+    "CycleUniformMixing.Challenge.no_uniform_mixing_even_cycle",
+    "CycleUniformMixing.Challenge.mann_theorem",
+    "CycleUniformMixing.Challenge.no_parallel_cosine_diff_odd",
+    "CycleUniformMixing.Challenge.no_uniform_mixing_odd_cycle_of_schanuel",
+    "CycleUniformMixing.Challenge.no_uniform_mixing_cycle_of_schanuel",
+    "CycleUniformMixing.Challenge.uniform_mixing_cycle_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
