@@ -3,10 +3,12 @@
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.36.0%20%2B%20Mathlib4-blue)](lean-toolchain)
 [![Audit](https://img.shields.io/badge/Audit-9%2F9%20Pure%20Kernel%20(0%20sorry)-brightgreen)](Audit.lean)
 [![Comparator](https://img.shields.io/badge/Palomar%20Comparator-9%2F9%20nanoda%20%2B%20Lean-teal)](comparator.json)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25246709.svg)](https://doi.org/10.5281/zenodo.25246709)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Author:** Zhaoting Ye (Independent Researcher, ORCID [`0009-0006-8457-0482`](https://orcid.org/0009-0006-8457-0482))  
 **Repository:** [`https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing`](https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing)  
+**Zenodo Archive:** Concept DOI [`10.5281/zenodo.25246709`](https://doi.org/10.5281/zenodo.25246709) (`v1.0`: [`10.5281/zenodo.25246710`](https://doi.org/10.5281/zenodo.25246710))  
 **Companion Manuscript:** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex))  
 **Target Problem:** [Open Quantum Problem `[A36]`](https://openquantumproblems.com/p/A36) — Ahmadi–Belk–Tamon–Wendler (2003) Conjecture
 

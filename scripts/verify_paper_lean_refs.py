@@ -289,8 +289,10 @@ def main() -> int:
     cff = yaml.safe_load(CITATION.read_text(encoding="utf-8"))
     if cff.get("cff-version") != "1.2.0":
         errors.append(f"Unexpected CITATION.cff cff-version: {cff.get('cff-version')}")
-    if "doi" in cff:
-        errors.append("CITATION.cff must not contain a placeholder/unminted DOI before Zenodo v1.0 release")
+    expected_concept_doi = "10.5281/zenodo.25246709"
+    allowed_zenodo_dois = {"10.5281/zenodo.25246709", "10.5281/zenodo.25246710"}
+    if cff.get("doi") != expected_concept_doi:
+        errors.append(f"CITATION.cff doi mismatch: expected {expected_concept_doi}, got {cff.get('doi')}")
     if cff.get("title") != proj_title:
         errors.append("CITATION.cff title does not match formalization.yaml project.name")
     if cff.get("license") != "MIT":
@@ -337,11 +339,15 @@ def main() -> int:
         text = pf.read_text(encoding="utf-8")
         if re.search(r"(?<![A-Za-z0-9_])refs/", text):
             errors.append(f"Gitignored `refs/` path reference found in {pf.relative_to(REPO)}")
-        if "10.5281/zenodo." in text:
-            errors.append(f"Unminted/placeholder Zenodo DOI found in {pf.relative_to(REPO)}")
+        for m in re.finditer(r"10\.5281/zenodo\.[A-Za-z0-9]+", text):
+            if m.group(0) not in allowed_zenodo_dois:
+                errors.append(f"Unverified/placeholder Zenodo DOI {m.group(0)} found in {pf.relative_to(REPO)}")
         for pat, desc in forbidden_prose:
             if re.search(pat, text, re.IGNORECASE):
                 errors.append(f"Forbidden phrase ({desc}) found in {pf.relative_to(REPO)}")
+    for pf in [README, FORMALIZATION, CITATION, REPO / "paper" / "main.tex"]:
+        if expected_concept_doi not in pf.read_text(encoding="utf-8"):
+            errors.append(f"Missing minted Concept DOI {expected_concept_doi} in {pf.relative_to(REPO)}")
 
     # 7. Cross-reference checks in README.md and paper/**/*.tex
     readme_text = README.read_text(encoding="utf-8")

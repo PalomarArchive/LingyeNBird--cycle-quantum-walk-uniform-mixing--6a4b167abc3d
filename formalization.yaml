@@ -82,11 +82,11 @@ sources:
   - title: "Instantaneous Uniform Mixing on Cycle Graphs: Unconditional Exclusion of Even Cycles and Complete Characterization Under Schanuel's Conjecture"
     authors:
       - "Zhaoting Ye"
-    id: "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing"
+    id: "https://doi.org/10.5281/zenodo.25246709"
     type: preprint
     location: "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing/blob/main/paper/main.pdf"
     relationship: formalizes
-    note: "Companion manuscript (author ORCID 0009-0006-8457-0482; Zenodo DOI pending v1.0 archive) developed jointly with this Lean 4.36 formalization. All 9/9 headline theorems (6 unconditional, 3 conditional on SchanuelConjecture) are formally compared between Challenge.lean and Solution.lean; Section 7 discussion of Mullin's integral-graph boundary and future circulant/chiral extensions is explicitly non-formalized prose."
+    note: "Companion manuscript (author ORCID 0009-0006-8457-0482; Zenodo Concept DOI 10.5281/zenodo.25246709, v1.0 archive 10.5281/zenodo.25246710) developed jointly with this Lean 4.36 formalization. All 9/9 headline theorems (6 unconditional, 3 conditional on SchanuelConjecture) are formally compared between Challenge.lean and Solution.lean; Section 7 discussion of Mullin's integral-graph boundary and future circulant/chiral extensions is explicitly non-formalized prose."
     license: "MIT"
   - title: "Open Quantum Problem A36: Uniform mixing of continuous-time quantum walks on cycles"
     contributors:

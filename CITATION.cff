@@ -7,8 +7,9 @@ authors:
     given-names: "Zhaoting"
     orcid: "https://orcid.org/0009-0006-8457-0482"
     affiliation: "Independent Researcher"
-version: "0.1.0"
+version: "1.0.0"
 date-released: "2026-12-15"
+doi: "10.5281/zenodo.25246709"
 repository-code: "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing"
 license: "MIT"
 keywords:
