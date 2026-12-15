@@ -1,0 +1,25 @@
+{
+  "title": "Instantaneous Uniform Mixing on Cycle Graphs: Unconditional Exclusion of Even Cycles and Complete Characterization Under Schanuel's Conjecture",
+  "creators": [
+    {
+      "name": "Ye, Zhaoting",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-8457-0482"
+    }
+  ],
+  "description": "Self-contained, pure-kernel Lean 4.36 (Mathlib4 v4.36.0) native module formalization (8 core modules, 7,720 core lines; 7,942 total Lean lines across 12 files) and companion manuscript (paper/main.pdf) resolving the Ahmadi-Belk-Tamon-Wendler (2003) Conjecture on instantaneous uniform mixing of continuous-time quantum walks on cycle graphs C_n (Open Quantum Problem [A36]). All 9/9 exported headline theorems in Challenge.lean/Solution.lean pass #print axioms auditing in Audit.lean using standard foundational axioms [propext, Classical.choice, Quot.sound] only (zero sorry outside Challenge.lean, zero admit, zero native_decide, zero custom axioms) and are verified by dual-kernel Palomar Comparator (nanoda + Lean default kernel under comparator.json). Unconditional results (6/9 compared theorems, zero Schanuel dependency): (1) positive witnesses for C_3 (tau = 2*pi/9) and C_4 (tau = pi/4); (2) a self-contained, derivative-free proof of the Gelfond-Schneider theorem; (3) complete unconditional exclusion of all even cycles C_{2m} (m >= 3); (4) a self-contained proof of Mann's (1965) Theorem 1 on minimal vanishing sums of roots of unity; and (5) complete exclusion of nontrivial Q-parallel cosine differences for all odd n >= 5 via mu_105-coset reduction and a pure-kernel F_211^3 depth-6 binary bucket-trie certificate. Conditional results under an explicit Prop hypothesis hSchanuel : SchanuelConjecture (3/9 compared theorems, zero custom axioms): exclusion of all odd cycles C_n (n >= 5 odd), exclusion of all cycles C_n (n >= 5), and the complete characterization HasUniformMixing n <-> n = 3 or n = 4 (n >= 3). The predicate SchanuelConjecture is verified in Audit.lean by rfl to be definitionally identical to OAI.NumberTheory.Transcendence.schanuel (openai/math commit d8a83e95f2784780115951f4e26343f0de305676); this repository depends on no external code beyond Mathlib4, makes no independent claim to prove Schanuel's conjecture, and does not resolve Mullin's companion question on general/integral graphs. AI-assistance disclosure: Zhaoting Ye is the sole author responsible for problem selection, research direction, scientific review, and all claims; AI assistants (Gemini 4 Neon) were used under the author's direction for mathematical structuring, Lean 4 formalization, static verification scripts, and manuscript drafting. Mathematical validity of all 9 formalized headline theorems is independently guaranteed by the Lean 4 kernel and nanoda under Palomar Comparator.",
+  "keywords": [
+    "continuous-time quantum walk",
+    "instantaneous uniform mixing",
+    "cycle graphs",
+    "Gelfond-Schneider theorem",
+    "Mann's theorem",
+    "Schanuel's conjecture",
+    "roots of unity",
+    "Ostrowski lemma",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "MIT",
+  "upload_type": "software"
+}

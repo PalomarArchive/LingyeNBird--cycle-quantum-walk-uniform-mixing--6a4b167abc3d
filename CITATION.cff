@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, static verification scripts, or companion manuscript, please cite it using the metadata below."
+type: software
+title: "Instantaneous Uniform Mixing on Cycle Graphs: Unconditional Exclusion of Even Cycles and Complete Characterization Under Schanuel's Conjecture"
+authors:
+  - family-names: "Ye"
+    given-names: "Zhaoting"
+    orcid: "https://orcid.org/0009-0006-8457-0482"
+    affiliation: "Independent Researcher"
+version: "0.1.0"
+date-released: "2026-12-15"
+repository-code: "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing"
+license: "MIT"
+keywords:
+  - "continuous-time quantum walk"
+  - "instantaneous uniform mixing"
+  - "cycle graphs"
+  - "Gelfond-Schneider theorem"
+  - "Mann's theorem"
+  - "Schanuel's conjecture"
+  - "roots of unity"
+  - "Lean 4"
+  - "formal verification"

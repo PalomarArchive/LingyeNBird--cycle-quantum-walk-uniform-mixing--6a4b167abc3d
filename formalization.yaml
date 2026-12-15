@@ -1,0 +1,356 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Instantaneous Uniform Mixing on Cycle Graphs: Unconditional Exclusion of Even Cycles and Complete Characterization Under Schanuel's Conjecture"
+  description: >-
+    Self-contained, Mathlib4-only Lean 4 (v4.36.0 + Mathlib v4.36.0) native module formalization
+    and companion manuscript (paper/main.pdf) resolving the Ahmadi-Belk-Tamon-Wendler (2003)
+    Conjecture on instantaneous uniform mixing of continuous-time quantum walks on cycle graphs
+    C_n (Open Quantum Problem [A36]): for every integer n >= 3, U_n(tau) = exp(i * tau * A_n)
+    admits instantaneous uniform mixing if and only if n in {3, 4}.
+    Library and verification accounting: 8 core native module files under CycleUniformMixing/
+    (7,720 core lines; 7,942 total Lean lines across 12 files including umbrella
+    CycleUniformMixing.lean, Challenge.lean, Solution.lean, and Audit.lean, frozen at commit
+    8f14b94); 9/9 exported headline theorems audited via #print axioms in Audit.lean depending
+    solely on standard foundational axioms [propext, Classical.choice, Quot.sound] (zero sorry
+    outside Challenge.lean, zero admit, zero native_decide, zero custom axioms); and 9/9 headline
+    theorems verified by dual-kernel Palomar Comparator (nanoda + Lean default kernel under
+    comparator.json, 7,319 build jobs, 201s comparator run).
+    Strict unconditional vs. conditional boundary:
+    (A) Six 100% unconditional theorems (zero Schanuel hypothesis, zero external assumptions):
+    (1) hasUniformMixing_three (C_3 at tau = 2*pi/9 > 0) and hasUniformMixing_four (C_4 at
+    tau = pi/4 > 0);
+    (2) gelfond_schneider, a self-contained, derivative-free formalization of the
+    Gelfond-Schneider theorem (Waldschmidt/Schneider form) developed in this repository without
+    external dependencies beyond Mathlib4;
+    (3) no_uniform_mixing_even_cycle, unconditional exclusion of all even cycles C_{2m} (m >= 3)
+    via bipartite conjugation symmetry, 3-row Hadamard 4-divisibility (forcing m >= 4 even), DFT
+    eigenvalue algebraicity, and gelfond_schneider;
+    (4) mann_theorem, a self-contained formalization of Mann's (1965) Theorem 1 on minimal
+    vanishing Q-linear relations among roots of unity;
+    (5) no_parallel_cosine_diff_odd, unconditional exclusion of nontrivial Q-parallel cosine
+    differences cycleEig n a - cycleEig n b = q * (cycleEig n c - cycleEig n d) for all odd
+    n >= 5 (including all non-squarefree odd n), via a mu_105-coset partition and a pure-kernel
+    F_211^3 depth-6 binary bucket-trie certificate (64 buckets, 1,378 pairs, zero native_decide).
+    (B) Three conditional theorems (taking an explicit Prop parameter hSchanuel :
+    SchanuelConjecture, with zero custom axioms):
+    (6) no_uniform_mixing_odd_cycle_of_schanuel, excluding all odd cycles C_n (n >= 5 odd) via an
+    explicit Z-basis mu_a = theta_1^a of Z[theta_1] (rank r = phi(n)/2 >= 2), Schanuel
+    codimension-1 algebraic independence, a UFD principal kernel factor Q dividing every
+    cleared-denominator autocorrelation polynomial G_s, an elementary lexicographic Ostrowski
+    weight, no_parallel_cosine_diff_odd, and a group-theoretic extremum contradiction in Z/nZ;
+    (7) no_uniform_mixing_cycle_of_schanuel (all n >= 5);
+    (8) uniform_mixing_cycle_iff (complete characterization HasUniformMixing n <-> n = 3 or n = 4
+    for all n >= 3).
+    Upstream interface alignment and scope boundaries: CycleUniformMixing.Challenge.SchanuelConjecture
+    is verified by rfl in Audit.lean to be definitionally identical to
+    OAI.NumberTheory.Transcendence.schanuel in openai/math (commit
+    d8a83e95f2784780115951f4e26343f0de305676, lean/ComparatorChallenges/Schanuel.lean, SHA-256
+    8c13d781e51f1052637a8c7a3eacef8adbdd811e61fa0444917916dd98484be3). This repository itself is
+    a completely self-contained Mathlib4-only conditional reduction package and makes no
+    independent claim to prove Schanuel's conjecture unconditionally; combining its conditional
+    theorems with the claimed proof of Schanuel's conjecture in openai/math (which has not yet
+    undergone traditional mathematical peer review) would instantiate an unconditional corollary.
+    Furthermore, this work resolves solely the Ahmadi-Belk-Tamon-Wendler cycle-graph conjecture
+    in [A36] and explicitly does not address Mullin's companion question (Coutinho-Guo 2024 Open
+    Problem 3.1) concerning general or integral graphs, where the eigenvalue Q-rank r = 1 renders
+    Schanuel's bound trivial.
+    AI-assistance disclosure: Zhaoting Ye is the sole author responsible for problem selection,
+    research direction, scientific review, and all academic claims; AI assistants (Gemini 4 Neon)
+    were used under the author's direction for mathematical derivation structuring, Lean 4
+    formalization, static verification scripts, and manuscript drafting. Mathematical validity of
+    all 9 formalized headline theorems is independently guaranteed by the deterministic Lean 4
+    kernel and the independent nanoda kernel under Palomar Comparator using standard foundational
+    axioms only.
+  authors:
+    - "Zhaoting Ye"
+  license: "MIT"
+  responsible_maintainers:
+    - "Zhaoting Ye"
+
+classification:
+  arxiv: ["quant-ph", "math.NT", "math.CO", "math-ph"]
+  msc2020: ["81P68", "11J81", "11R18", "05C50", "81Q35"]
+
+sources:
+  - title: "Instantaneous Uniform Mixing on Cycle Graphs: Unconditional Exclusion of Even Cycles and Complete Characterization Under Schanuel's Conjecture"
+    authors:
+      - "Zhaoting Ye"
+    id: "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing"
+    type: preprint
+    location: "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing/blob/main/paper/main.pdf"
+    relationship: formalizes
+    note: "Companion manuscript (author ORCID 0009-0006-8457-0482; Zenodo DOI pending v1.0 archive) developed jointly with this Lean 4.36 formalization. All 9/9 headline theorems (6 unconditional, 3 conditional on SchanuelConjecture) are formally compared between Challenge.lean and Solution.lean; Section 7 discussion of Mullin's integral-graph boundary and future circulant/chiral extensions is explicitly non-formalized prose."
+    license: "MIT"
+  - title: "Open Quantum Problem A36: Uniform mixing of continuous-time quantum walks on cycles"
+    contributors:
+      - name: "Jean-Philippe Bruneton"
+        role: "catalogue maintainer"
+    id: "https://openquantumproblems.com/p/A36"
+    type: "other"
+    location: "https://openquantumproblems.com/p/A36"
+    relationship: background
+    note: "Curated Open Quantum Problems catalogue entry [A36] tracking the Ahmadi-Belk-Tamon-Wendler (2003) cycle-graph conjecture (resolved here: unconditionally for even cycles and conditionally under SchanuelConjecture for odd cycles) and Mullin's companion general/integral-graph question (explicitly outside the scope of this work)."
+  - title: "Mixing in continuous quantum walks on graphs"
+    authors:
+      - "A. Ahmadi"
+      - "R. Belk"
+      - "C. Tamon"
+      - "C. Wendler"
+    id: "https://arxiv.org/abs/quant-ph/0209106"
+    type: "paper"
+    location: "Quantum Inf. Comput. 3, 611-620 (2003); arXiv:quant-ph/0209106"
+    relationship: background
+    note: "Demonstrates uniform mixing on C_3 and C_4, analyzes cycles including C_6, and formulates the conjecture that no cycle C_n with n >= 5 admits instantaneous uniform mixing."
+  - title: "A note on graphs resistant to quantum uniform mixing"
+    authors:
+      - "W. Adamczak"
+      - "K. Andrew"
+      - "P. Hernberg"
+      - "C. Tamon"
+    id: "https://arxiv.org/abs/quant-ph/0308073"
+    type: "preprint"
+    location: "arXiv:quant-ph/0308073 (2003)"
+    relationship: background
+    note: "Studies graphs and circulant families resistant to uniform mixing in continuous-time quantum walks."
+  - title: "Universal mixing of quantum walk on graphs"
+    authors:
+      - "W. Carlson"
+      - "A. Ford"
+      - "E. Harris"
+      - "J. Rosen"
+      - "C. Tamon"
+      - "K. Wrobel"
+    id: "https://arxiv.org/abs/quant-ph/0608044"
+    type: "paper"
+    location: "Quantum Inf. Comput. 7, 738-751 (2007); arXiv:quant-ph/0608044"
+    relationship: background
+    note: "Studies uniform and universal mixing of continuous-time quantum walks on cycle and circulant graphs."
+  - title: "Uniform mixing and association schemes"
+    authors:
+      - "C. Godsil"
+      - "N. Mullin"
+      - "A. Roy"
+    id: "https://arxiv.org/abs/1301.5889"
+    type: "paper"
+    location: "Electron. J. Combin. 24(3), P3.22 (2017); arXiv:1301.5889"
+    relationship: background
+    note: "Establishes the bipartite real/imaginary entry structure and algebraic-eigenvalue reduction underlying the unconditional exclusion of even cycles C_{2m} (m >= 3)."
+  - title: "Selected open problems in continuous-time quantum walks"
+    authors:
+      - "G. Coutinho"
+      - "K. Guo"
+    id: "https://arxiv.org/abs/2404.02236"
+    type: "paper"
+    location: "Special Matrices 12, 20240025 (2024); arXiv:2404.02236"
+    relationship: background
+    note: "Surveys open problems in continuous-time quantum walks including uniform mixing on cycles and Mullin's question (Open Problem 3.1, explicitly outside the scope of this formalization)."
+  - title: "Preprint on cycle quantum walk uniform mixing (cited in Open Quantum Problem [A36])"
+    authors:
+      - "Cao"
+      - "Zhu"
+    id: "https://arxiv.org/abs/2607.04207"
+    type: "preprint"
+    location: "arXiv:2607.04207 (2026)"
+    relationship: background
+    note: "Recent partial progress reported in Open Quantum Problem [A36] excluding small odd cycles up through C_9 and C_{15}."
+  - title: "Preprint on cycle quantum walk uniform mixing (cited in Open Quantum Problem [A36])"
+    authors:
+      - "Gray"
+      - "Patel"
+      - "Young"
+    id: "https://arxiv.org/abs/2607.28345"
+    type: "preprint"
+    location: "arXiv:2607.28345 (2026)"
+    relationship: background
+    note: "Recent partial progress reported in Open Quantum Problem [A36] excluding small odd cycles up through C_9 and C_{15}, leaving C_{21} as the smallest previously open odd cycle."
+  - title: "Sur le septième problème de Hilbert"
+    authors:
+      - "A. O. Gelfond"
+    id: "https://zbmath.org/?q=an:0010.39302"
+    type: "paper"
+    location: "Bull. Acad. Sci. URSS, Cl. Sci. Math. Nat. (Sér. VII, No. 4), 623-634 (1934)"
+    relationship: independently-proves
+    note: "Applies specifically to CycleUniformMixing.Challenge.gelfond_schneider, which gives a self-contained, derivative-free Lean 4.36 proof of the Gelfond-Schneider theorem (Waldschmidt/Schneider exponential formulation)."
+  - title: "Transzendenzuntersuchungen periodischer Funktionen. I. Transzendenz von Potenzen"
+    authors:
+      - "Th. Schneider"
+    id: "https://doi.org/10.1515/crll.1935.172.65"
+    type: "paper"
+    location: "J. Reine Angew. Math. 172, 65-69 (1935)"
+    relationship: independently-proves
+    note: "Applies specifically to CycleUniformMixing.Challenge.gelfond_schneider, proving the Waldschmidt/Schneider exponential formulation of Hilbert's seventh problem."
+  - title: "On linear relations between roots of unity"
+    authors:
+      - "H. B. Mann"
+    id: "https://doi.org/10.1112/S0025579300005210"
+    type: "paper"
+    location: "Mathematika 12(2), 107-117 (1965)"
+    relationship: independently-proves
+    note: "Applies specifically to CycleUniformMixing.Challenge.mann_theorem, which gives a self-contained Lean 4.36 proof of Mann's Theorem 1 (existential squarefree divisor M | N with primes p <= |S|)."
+  - title: "Schanuel's Conjecture Comparator Challenge (openai/math)"
+    contributors:
+      - name: "OpenAI Math Release"
+        role: "upstream statement reference"
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/Schanuel.lean"
+    type: "other"
+    location: "openai/math, lean/ComparatorChallenges/Schanuel.lean (commit d8a83e95f2784780115951f4e26343f0de305676)"
+    relationship: background
+    note: "Reference interface only (zero build or import dependency). Audit.lean checks by rfl that CycleUniformMixing.Challenge.SchanuelConjecture is definitionally identical to OAI.NumberTheory.Transcendence.schanuel (file SHA-256 8c13d781e51f1052637a8c7a3eacef8adbdd811e61fa0444917916dd98484be3). The claimed proof in openai/math has not yet undergone traditional peer review and is not imported or assumed as an axiom here."
+
+status:
+  scope: >-
+    Formalizes 9 exported headline theorems across 8 core Lean 4.36 native module files under
+    CycleUniformMixing/ (7,720 core lines; 7,942 total Lean lines across 12 files including
+    CycleUniformMixing.lean, Challenge.lean, Solution.lean, and Audit.lean). All 9/9 exported
+    theorems are audited via #print axioms in Audit.lean using standard foundational axioms
+    [propext, Classical.choice, Quot.sound] only (zero sorry outside Challenge.lean, zero admit,
+    zero native_decide, zero custom axioms), and all 9/9 are restated with Mathlib-only
+    definitions in Challenge.lean and verified against Solution.lean by dual-kernel Palomar
+    Comparator (nanoda + Lean default kernel):
+    Unconditional theorems (6/9, zero Schanuel hypothesis):
+    (1) hasUniformMixing_three and hasUniformMixing_four: positive witnesses for C_3 (tau = 2*pi/9)
+    and C_4 (tau = pi/4).
+    (2) gelfond_schneider: standalone derivative-free Gelfond-Schneider theorem for z != 0,
+    algebraic irrational beta, and algebraic exp(z), exp(beta * z).
+    (3) no_uniform_mixing_even_cycle: ¬ HasUniformMixing (2 * m) for all m >= 3.
+    (4) mann_theorem: standalone Mann (1965) Theorem 1 for minimal vanishing Q-linear relations
+    among N-th roots of unity containing 1.
+    (5) no_parallel_cosine_diff_odd: for all odd n >= 5, a < b, 2 * b < n, c < d, 2 * d < n,
+    q != 0, cycleEig n a - cycleEig n b = q * (cycleEig n c - cycleEig n d) implies a = c and b = d.
+    Conditional theorems (3/9, explicit hypothesis hSchanuel : SchanuelConjecture, zero custom
+    axioms):
+    (6) no_uniform_mixing_odd_cycle_of_schanuel: ¬ HasUniformMixing n for all odd n >= 5.
+    (7) no_uniform_mixing_cycle_of_schanuel: ¬ HasUniformMixing n for all n >= 5.
+    (8) uniform_mixing_cycle_iff: HasUniformMixing n <-> n = 3 or n = 4 for all n >= 3.
+    Explicitly outside Challenge.lean and Audit.lean: Schanuel's conjecture itself is NOT proved
+    in this repository (it enters solely as an explicit Prop parameter in the 3 conditional
+    theorems); Mullin's companion question on general/integral graphs (Coutinho-Guo Open Problem
+    3.1) is NOT addressed; and Section 7 prose discussions of odd circulants and chiral cycles
+    are non-formalized future directions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "Gemini 4 Neon"
+      framework: "Google Antigravity"
+      tool_setup: >-
+        Lean 4 v4.36.0 with Mathlib v4.36.0 (native module system, pure-kernel verification, zero
+        native_decide); compiled and verified with dual-kernel Palomar Comparator (nanoda enabled)
+        on a high-RAM Linux VM (8 cores, 50 GiB RAM); local Tectonic 0.17.0 LaTeX compilation and
+        Python 3 static cross-reference hygiene audit.
+      cost:
+        wall_time: "multiple iterative agent sessions"
+        spend_usd: "not tracked"
+        hardware: "Google Colab High-RAM CPU VM (Lean build/Audit/Comparator) and local Linux workstation (manuscript/static audits)"
+      prompting_notes: "Problem selection, research direction, scientific oversight, and final verification directed by Zhaoting Ye; mathematical derivation structuring, Lean 4 formalization, static verification scripts, and manuscript drafting carried out with AI assistance under the author's supervision."
+  spend_usd: "not tracked"
+  notes: >-
+    Zhaoting Ye is the sole author responsible for problem selection, direction, review, and all
+    academic claims. AI assistance (Gemini 4 Neon) was used under the author's direction for
+    mathematical derivation structuring, Lean 4 formalization, static verification scripts, and
+    manuscript drafting. All 9/9 exported headline theorems in Challenge.lean/Solution.lean and
+    Audit.lean are independently verified by the deterministic Lean 4 kernel and the independent
+    nanoda kernel under Palomar Comparator using standard foundational axioms only.
+
+fidelity:
+  divergences: >-
+    (1) Mixing-time quantifier (tau : R vs. tau > 0) and sign convention (exp(i*tau*A_n) vs.
+    exp(-i*tau*A_n)): HasUniformMixing n is defined in Challenge.lean as exists tau : R, forall
+    u v : Fin n, ||cycleWalk n tau u v||^2 = 1 / n with cycleWalk n tau = exp((I * tau) smul
+    cycleAdj n). For n >= 2, Basic.lean formally proves uniformMixing_time_ne_zero (tau != 0,
+    since U_n(0) = I_n has |(I_n)_{0,0}|^2 = 1 != 1/n); in prose (Remark 1.1 of paper/main.pdf),
+    real symmetry of A_n implies U_n(-tau) = exp(-i*tau*A_n) = conj(U_n(tau)), which preserves
+    all entrywise squared moduli, so exists tau : R is mathematically equivalent to exists tau > 0
+    (and to the exp(-i*tau*A_n) convention). Both positive witnesses use strictly positive times:
+    tau = 2*pi/9 > 0 (C_3) and tau = pi/4 > 0 (C_4).
+    (2) Domain of cycleAdj n: cycleAdj n represents the simple 2-regular cycle graph C_n strictly
+    for n >= 3 (at n = 1 it produces a self-loop and at n = 2 a single edge K_2). Every exported
+    mixing theorem in Challenge.lean carries an explicit hypothesis 3 <= n, 3 <= m (for 2 * m >= 6),
+    or 5 <= n.
+    (3) Existential formulation of mann_theorem: Challenge.lean states mann_theorem as yielding
+    an existential positive divisor M | N such that omega^M = 1 for all omega in S, M is
+    squarefree, and every prime p | M satisfies p <= S.card. Internally in MannTheorem.lean, M is
+    constructed via Nat.find as the minimal positive common exponent of S; exposing the
+    existential divisor M keeps the statement concise while supplying the full divisibility and
+    prime-bound strength of Mann's (1965) Theorem 1.
+    (4) Conclusion of no_parallel_cosine_diff_odd: Under 5 <= n, Odd n, a < b, 2 * b < n,
+    c < d, 2 * d < n, q != 0, and cycleEig n a - cycleEig n b = q * (cycleEig n c - cycleEig n d),
+    Challenge.lean concludes a = c and b = d (from which q = 1 follows immediately in prose since
+    cycleEig n k = 2*cos(2*pi*k/n) is strictly decreasing on 0 <= k < n/2).
+    (5) Conditional nature of odd-cycle theorems and exclusion of Mullin's question: The three
+    theorems no_uniform_mixing_odd_cycle_of_schanuel, no_uniform_mixing_cycle_of_schanuel, and
+    uniform_mixing_cycle_iff are explicitly parameterized by hSchanuel : SchanuelConjecture
+    (definitionally equal by rfl in Audit.lean to OAI.NumberTheory.Transcendence.schanuel, with
+    zero external import and zero custom axiom). The present formalization resolves solely the
+    Ahmadi-Belk-Tamon-Wendler cycle-graph conjecture in [A36] and does not address Mullin's
+    companion question on general or integral graphs.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Not formally peer reviewed; independent pre-submission adversarial review pending. All 9/9
+    exported headline theorems pass pure-kernel #print axioms verification in Audit.lean
+    ([propext, Classical.choice, Quot.sound] only), SchanuelConjecture passes definitional rfl
+    equality verification against OAI.NumberTheory.Transcendence.schanuel, all 9/9 theorems pass
+    dual-kernel lake comparator with nanoda enabled (7,319 build jobs, 0 errors, 201s comparator
+    run), and scripts/verify_paper_lean_refs.py performs automated static cross-reference and
+    pure-kernel hygiene verification.
+
+alignment:
+  namespace: "CycleUniformMixing.Challenge"
+  statements:
+    - source: "Proposition 2.3(i) (Unconditional uniform mixing witness for C_3 at tau = 2*pi/9)"
+      lean: "CycleUniformMixing.Challenge.hasUniformMixing_three"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional (SmallCases.lean); witnessed at strictly positive time tau = 2*pi/9 > 0 via vanishing cyclic autocorrelations."
+    - source: "Proposition 2.3(ii) (Unconditional uniform mixing witness for C_4 at tau = pi/4)"
+      lean: "CycleUniformMixing.Challenge.hasUniformMixing_four"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional (SmallCases.lean); witnessed at strictly positive time tau = pi/4 > 0 via vanishing cyclic autocorrelations."
+    - source: "Theorem 3.1 (Unconditional standalone Gelfond-Schneider theorem)"
+      lean: "CycleUniformMixing.Challenge.gelfond_schneider"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional (GelfondSchneider.lean, 1,949 lines); self-contained derivative-free Waldschmidt/Schneider proof using integer Siegel's lemma, dslope Schwarz extrapolation, and Liouville norm bounds."
+    - source: "Theorem 3.2 (Unconditional exclusion of all even cycles C_{2m}, m >= 3)"
+      lean: "CycleUniformMixing.Challenge.no_uniform_mixing_even_cycle"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional (EvenCycles.lean, 532 lines); bipartite conjugation symmetry + 3-row Hadamard 4-divisibility (m >= 4 even) + DFT eigenvalue algebraicity + gelfond_schneider."
+    - source: "Theorem 4.1 (Unconditional standalone Mann 1965 Theorem 1)"
+      lean: "CycleUniformMixing.Challenge.mann_theorem"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional (MannTheorem.lean, 822 lines); yields squarefree positive divisor M | N with omega^M = 1 on S and every prime p | M satisfying p <= |S|."
+    - source: "Theorem 4.2 (Unconditional absence of nontrivial Q-parallel cosine differences for all odd n >= 5)"
+      lean: "CycleUniformMixing.Challenge.no_parallel_cosine_diff_odd"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional (ParallelCosine.lean, 1,502 lines); mu_105-coset partition reducing all odd n >= 5 to n = 105, discharged via a pure-kernel F_211^3 depth-6 binary bucket trie (64 buckets, 1,378 pairs, zero native_decide)."
+    - source: "Theorem 5.1 (Conditional exclusion of all odd cycles C_n, n >= 5 odd, under Schanuel's Conjecture)"
+      lean: "CycleUniformMixing.Challenge.no_uniform_mixing_odd_cycle_of_schanuel"
+      module: "Solution"
+      status: "proved"
+      note: "Conditional on explicit hSchanuel : SchanuelConjecture (SchanuelOstrowski.lean, 1,993 lines); explicit Z-basis mu_a = theta_1^a, UFD principal kernel factor Q, lexicographic Ostrowski weight, no_parallel_cosine_diff_odd, and Z/nZ extremum contradiction."
+    - source: "Corollary 5.2(i) (Conditional exclusion of all cycles C_n, n >= 5, under Schanuel's Conjecture)"
+      lean: "CycleUniformMixing.Challenge.no_uniform_mixing_cycle_of_schanuel"
+      module: "Solution"
+      status: "proved"
+      note: "Conditional on explicit hSchanuel : SchanuelConjecture (Main.lean); combines unconditional no_uniform_mixing_even_cycle with conditional no_uniform_mixing_odd_cycle_of_schanuel."
+    - source: "Corollary 5.2(ii) (Complete characterization of cycle uniform mixing for n >= 3 under Schanuel's Conjecture)"
+      lean: "CycleUniformMixing.Challenge.uniform_mixing_cycle_iff"
+      module: "Solution"
+      status: "proved"
+      note: "Conditional on explicit hSchanuel : SchanuelConjecture (Main.lean); establishes HasUniformMixing n <-> n = 3 or n = 4 for all n >= 3."
+
+acknowledgements: "Mathlib4 community and Lean 4 developers."

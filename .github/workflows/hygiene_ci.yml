@@ -1,0 +1,43 @@
+name: Repository Hygiene & Cross-Reference Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Run static cross-reference, metadata, and pure-kernel hygiene verifier
+        run: python3 scripts/verify_paper_lean_refs.py
+
+      - name: Verify companion PDF presence and clean Lean toolchain lock
+        run: |
+          python3 - <<'EOF'
+          import pathlib
+
+          pdf = pathlib.Path("paper/main.pdf")
+          assert pdf.is_file() and pdf.stat().st_size > 10_000, "Missing or truncated paper/main.pdf"
+
+          tc = pathlib.Path("lean-toolchain").read_text(encoding="utf-8").strip()
+          assert tc == "leanprover/lean4:v4.36.0", f"Unexpected lean-toolchain: {tc}"
+
+          for ext in ("*.aux", "*.log", "*.out", "*.bbl", "*.blg"):
+              leftovers = list(pathlib.Path("paper").glob(ext))
+              assert not leftovers, f"Untracked LaTeX build artifact left in paper/: {leftovers}"
+
+          print(f"OK: paper/main.pdf ({pdf.stat().st_size} bytes) present, clean paper/ directory, lean-toolchain={tc}.")
+          EOF
